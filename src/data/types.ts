@@ -28,7 +28,9 @@ export type StatValues = Record<StatKey, number | null>;
 
 export interface Player {
   name: string;
+  nameZh: string;
   team: string;
+  teamAbbr: string;
   /** NBA 官方 CDN 的網址（規則 3） */
   photoUrl: string;
   teamLogoUrl: string;

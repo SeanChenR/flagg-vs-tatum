@@ -1,17 +1,65 @@
 ---
 // 單頁：頁首、傳統數據區、進階數據區、頁尾
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/800.css";
+import "@fontsource/barlow/500.css";
+import "../styles/global.css";
+import pkg from "../../package.json";
+import statsFile from "../data/stats.json";
+import { STAT_DEFS } from "../data/statDefs";
+import type { StatsFile } from "../data/types";
+import { compareStat } from "../lib/compare.logic";
 import PlayerHero from "../components/PlayerHero.astro";
 import StatSection from "../components/StatSection.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+
+const data = statsFile as StatsFile;
+const { left, right } = data.players;
+const leads = STAT_DEFS.map((d) => compareStat(left.stats[d.key], right.stats[d.key], d.direction).leader);
+const score = { left: leads.filter((l) => l === "left").length, right: leads.filter((l) => l === "right").length };
 ---
 <html lang="zh-Hant">
-  <head><meta charset="utf-8" /><title>Flagg vs Tatum</title></head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flagg vs Tatum — {data.season} 數據比較</title>
+    <meta name="description" content="Cooper Flagg 與 Jayson Tatum 的 2026-27 賽季數據比較" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- 在繪製前決定主題，避免先閃一下錯的顏色 -->
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
   <body>
     <ThemeToggle />
-    <PlayerHero />
-    <StatSection />
-    <StatSection />
-    <SiteFooter />
+    <PlayerHero left={left} right={right} score={score} season={data.season} />
+    <main class="main">
+      <StatSection title="傳統數據" en="Traditional" defs={STAT_DEFS.filter((d) => d.group === "traditional")} left={left} right={right} />
+      <StatSection title="進階數據" en="Advanced" defs={STAT_DEFS.filter((d) => d.group === "advanced")} left={left} right={right} />
+    </main>
+    <SiteFooter updatedAt={data.updatedAt} source={data.source} version={pkg.version} />
+    <script>
+      // 解釋浮層：點一下開關（手機），點別處或按 Esc 關閉；hover 和 focus 由 CSS 處理
+      const tips = () => document.querySelectorAll<HTMLElement>(".tip");
+      const close = (except?: Element | null) =>
+        tips().forEach((t) => {
+          if (t === except) return;
+          t.removeAttribute("data-open");
+          t.querySelector(".tip__btn")?.setAttribute("aria-expanded", "false");
+        });
+      document.addEventListener("click", (e) => {
+        const tip = (e.target as HTMLElement).closest<HTMLElement>(".tip");
+        close(tip);
+        if (!tip) return;
+        const open = tip.toggleAttribute("data-open");
+        tip.querySelector(".tip__btn")?.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("keydown", (e) => e.key === "Escape" && close());
+    </script>
   </body>
 </html>

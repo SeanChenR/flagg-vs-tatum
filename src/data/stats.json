@@ -1,1 +1,78 @@
-{}
+{
+  "season": "2026-27",
+  "updatedAt": "2026-12-16",
+  "source": {
+    "name": "Basketball Reference",
+    "url": "https://www.basketball-reference.com/"
+  },
+  "players": {
+    "left": {
+      "name": "Jayson Tatum",
+      "nameZh": "傑森·塔圖姆",
+      "team": "Boston Celtics",
+      "teamAbbr": "BOS",
+      "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png",
+      "teamLogoUrl": "https://cdn.nba.com/logos/nba/1610612738/global/L/logo.svg",
+      "teamColor": "#007A33",
+      "stats": {
+        "g": 23,
+        "mp": 35.0,
+        "pts": 26.7,
+        "trb": 7.2,
+        "ast": 6.9,
+        "stl": 1.0,
+        "blk": 0.7,
+        "tov": 3.4,
+        "fgPct": 0.429,
+        "threePct": 0.345,
+        "ftPct": 0.837,
+        "per": 22.4,
+        "tsPct": 0.569,
+        "efgPct": 0.502,
+        "usgPct": 33.0,
+        "astPct": 33.6,
+        "trbPct": 11.3,
+        "ws": 3.3,
+        "ws48": 0.195,
+        "obpm": 5.6,
+        "dbpm": 1.2,
+        "bpm": 6.9,
+        "vorp": 1.8
+      }
+    },
+    "right": {
+      "name": "Cooper Flagg",
+      "nameZh": "庫珀·弗拉格",
+      "team": "Dallas Mavericks",
+      "teamAbbr": "DAL",
+      "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642843.png",
+      "teamLogoUrl": "https://cdn.nba.com/logos/nba/1610612742/global/L/logo.svg",
+      "teamColor": "#00538C",
+      "stats": {
+        "g": 23,
+        "mp": 34.6,
+        "pts": 25.7,
+        "trb": 6.6,
+        "ast": 7.2,
+        "stl": 2.1,
+        "blk": 0.9,
+        "tov": 3.2,
+        "fgPct": 0.478,
+        "threePct": 0.299,
+        "ftPct": 0.876,
+        "per": 25.2,
+        "tsPct": 0.595,
+        "efgPct": 0.52,
+        "usgPct": 30.3,
+        "astPct": 34.6,
+        "trbPct": 10.5,
+        "ws": 3.4,
+        "ws48": 0.204,
+        "obpm": 5.5,
+        "dbpm": 2.1,
+        "bpm": 7.6,
+        "vorp": 1.9
+      }
+    }
+  }
+}
