@@ -291,14 +291,10 @@ button.tip__btn:focus-visible { outline: 2px solid var(--right); outline-offset:
   transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
   pointer-events: none;
 }
-.tip[data-open] .tip__body,
-.tip:focus-within .tip__body {
+.tip[data-open] .tip__body {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%);
-}
-@media (hover: hover) {
-  .tip:hover .tip__body { opacity: 1; visibility: visible; transform: translateX(-50%); }
 }
 
 .side { display: flex; align-items: center; gap: 10px; min-width: 0; }

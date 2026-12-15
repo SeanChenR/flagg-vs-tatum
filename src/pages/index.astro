@@ -24,7 +24,7 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Flagg vs Tatum — {data.season} 數據比較</title>
-    <meta name="description" content="Cooper Flagg 與 Jayson Tatum 的 2026-27 賽季數據比較" />
+    <meta name="description" content={`${right.name} 與 ${left.name} 的 ${data.season} 賽季數據比較`} />
     <meta name="color-scheme" content="light dark" />
     <!-- 在繪製前決定主題，避免先閃一下錯的顏色 -->
     <script is:inline>
@@ -44,22 +44,40 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
     </main>
     <SiteFooter updatedAt={data.updatedAt} source={data.source} version={pkg.version} />
     <script>
-      // 解釋浮層：點一下開關（手機），點別處或按 Esc 關閉；hover 和 focus 由 CSS 處理
+      // 解釋浮層：開關狀態只看 data-open。滑鼠移入、鍵盤 Tab 到按鈕會開；點一下切換（手機）；
+      // Esc、點浮層以外的地方、移出、失去焦點會關。
       const tips = () => document.querySelectorAll<HTMLElement>(".tip");
-      const close = (except?: Element | null) =>
-        tips().forEach((t) => {
-          if (t === except) return;
-          t.removeAttribute("data-open");
-          t.querySelector(".tip__btn")?.setAttribute("aria-expanded", "false");
-        });
-      document.addEventListener("click", (e) => {
-        const tip = (e.target as HTMLElement).closest<HTMLElement>(".tip");
-        close(tip);
-        if (!tip) return;
-        const open = tip.toggleAttribute("data-open");
-        tip.querySelector(".tip__btn")?.setAttribute("aria-expanded", String(open));
+      const tipOf = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>(".tip");
+      const set = (tip: HTMLElement, open: boolean) => tip.toggleAttribute("data-open", open);
+      const closeAll = (except?: Element | null) => tips().forEach((t) => t !== except && set(t, false));
+      // 能 hover 的裝置用 hover 開關；不能 hover 的（手機）用點擊切換
+      const canHover = matchMedia("(hover: hover)");
+      document.addEventListener("pointerover", (e) => {
+        const tip = tipOf(e);
+        if (tip && canHover.matches) set(tip, true);
       });
-      document.addEventListener("keydown", (e) => e.key === "Escape" && close());
+      document.addEventListener("pointerout", (e) => {
+        const tip = tipOf(e);
+        if (tip && canHover.matches && !tip.contains(e.relatedTarget as Node)) set(tip, false);
+      });
+      // 點擊造成的聚焦交給 click 切換，否則手機點一下會開了又關；其餘（鍵盤 Tab）聚焦就開
+      let byPointer = false;
+      document.addEventListener("pointerdown", () => (byPointer = true), true);
+      document.addEventListener("keydown", () => (byPointer = false), true);
+      document.addEventListener("focusin", (e) => {
+        const tip = tipOf(e);
+        if (tip && !byPointer) set(tip, true);
+      });
+      document.addEventListener("focusout", (e) => {
+        const tip = tipOf(e);
+        if (tip) set(tip, false);
+      });
+      document.addEventListener("click", (e) => {
+        const tip = tipOf(e);
+        closeAll(tip);
+        if (tip && !canHover.matches) set(tip, !tip.hasAttribute("data-open"));
+      });
+      document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
     </script>
   </body>
 </html>
