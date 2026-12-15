@@ -17,7 +17,7 @@ export const STAT_DEFS: StatDef[] = [
   { key: "per", group: "advanced", label: "效率值", abbr: "PER", direction: "higher", format: "dec1",
     explain: "把一個球員每分鐘的各種表現（得分、籃板、助攻、抄截、阻攻、失誤、投籃效率）合併成一個數字。聯盟平均固定是 15，20 以上是明星等級，25 以上是頂級。" },
   { key: "tsPct", group: "advanced", label: "真實命中率", abbr: "TS%", direction: "higher", format: "ratio3",
-    explain: "把兩分、三分和罰球都算進去的得分效率：每出手一次能換到多少分。比單看投籃命中率公平，聯盟平均約 .580，越高越有效率。" },
+    explain: "把兩分、三分和罰球合在一起算的命中效率，是個比例，不是每次出手的得分。比單看投籃命中率公平，聯盟平均約 .580，越高越有效率。" },
   { key: "efgPct", group: "advanced", label: "有效命中率", abbr: "eFG%", direction: "higher", format: "ratio3",
     explain: "投籃命中率的修正版：三分球命中一球算 1.5 球，因為它多拿一分。不含罰球。越高代表出手選擇和命中越划算。" },
   { key: "usgPct", group: "advanced", label: "使用率", abbr: "USG%", direction: "none", format: "dec1",
