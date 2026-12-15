@@ -57,7 +57,7 @@ img { display: block; max-width: 100%; }
 
 /* ───── 主題切換鈕 ───── */
 .theme-toggle {
-  position: fixed;
+  position: absolute;
   top: 12px;
   right: 12px;
   z-index: 20;
@@ -306,7 +306,7 @@ button.tip__btn:focus-visible { outline: 2px solid var(--right); outline-offset:
 .side--left .side__track { justify-content: flex-end; }
 .side__value {
   flex: none;
-  min-width: 3.6ch;
+  width: 5.4ch;
   font: 600 22px/1 var(--font-display);
   letter-spacing: 0.02em;
   color: var(--muted);
@@ -342,7 +342,9 @@ button.tip__btn:focus-visible { outline: 2px solid var(--right); outline-offset:
 .side.is-lead .side__value { color: var(--team-c); font-weight: 800; }
 .side--left.is-lead { --team-c: var(--left); }
 .side--right.is-lead { --team-c: var(--right); }
-.side.is-lead .side__value::before { content: "▲"; font-size: 0.5em; vertical-align: 0.35em; margin: 0 0.35em; }
+/* ▲ 的位置固定保留，這樣領先與否都不會改變長條的起點 */
+.side__value::before { content: "▲"; display: inline-block; width: 1.1em; font-size: 0.5em; vertical-align: 0.35em; text-align: center; visibility: hidden; }
+.side.is-lead .side__value::before { visibility: visible; }
 .side__value { white-space: nowrap; }
 @keyframes grow { from { transform: scaleX(0); } }
 
@@ -353,9 +355,14 @@ button.tip__btn:focus-visible { outline: 2px solid var(--right); outline-offset:
   .row__label { grid-column: 2; grid-row: 1; }
   .tip__btn { flex-direction: column; align-items: center; gap: 2px; text-align: center; }
   .side__track { height: 16px; }
-  .side__value { min-width: 4ch; font-size: 26px; }
+  .side__value { width: 5.2ch; font-size: 26px; }
   .hero { padding-top: 52px; }
   .hero__vs { top: 26%; }
+}
+@media (max-width: 639px) {
+  .hero__vs { top: 5%; }
+  .hero__vs-text { font-size: 38px; }
+  .hero__score-label { font-size: 10px; letter-spacing: 0.1em; }
 }
 
 /* ───── 頁尾 ───── */
