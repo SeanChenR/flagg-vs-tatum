@@ -21,4 +21,9 @@ describe("compareStat", () => {
     expect(r.leftRatio).toBe(1);
     expect(r.rightRatio).toBeCloseTo(30.3 / 33, 10);
   });
+
+  test("平手：沒有領先者，兩邊長條都是 1", () => {
+    expect(compareStat(7.2, 7.2, "higher")).toEqual({ leader: null, leftRatio: 1, rightRatio: 1 });
+    expect(compareStat(7.2, 7.2, "lower")).toEqual({ leader: null, leftRatio: 1, rightRatio: 1 });
+  });
 });
