@@ -32,4 +32,20 @@ describe("compareStat", () => {
     expect(compareStat(null, 25.7, "higher")).toEqual(none);
     expect(compareStat(26.7, null, "lower")).toEqual(none);
   });
+
+  test("兩方都沒有值：不畫長條、不標領先", () => {
+    expect(compareStat(null, null, "higher")).toEqual({ leader: null, leftRatio: null, rightRatio: null });
+  });
+
+  test("負值：長條是 0，領先照常判斷（BPM -1 對 -3，-1 領先）", () => {
+    expect(compareStat(-1, -3, "higher")).toEqual({ leader: "left", leftRatio: 0, rightRatio: 0 });
+  });
+
+  test("一正一負：負的那邊長條是 0，正的那邊是 1", () => {
+    expect(compareStat(-2, 4, "higher")).toEqual({ leader: "right", leftRatio: 0, rightRatio: 1 });
+  });
+
+  test("值是 0：長條是 0，另一邊是正值時為 1", () => {
+    expect(compareStat(0, 4, "higher")).toEqual({ leader: "right", leftRatio: 0, rightRatio: 1 });
+  });
 });
