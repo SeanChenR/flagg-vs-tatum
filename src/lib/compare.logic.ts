@@ -11,5 +11,11 @@ export interface CompareResult {
 
 /** 用法：const r = compareStat(tatum.stats.bpm, flagg.stats.bpm, def.direction) */
 export function compareStat(left: number | null, right: number | null, direction: Direction): CompareResult {
-  throw new Error("not implemented");
+  const max = Math.max(left ?? 0, right ?? 0);
+  const ratio = (v: number) => (max > 0 && v > 0 ? v / max : 0);
+  return {
+    leader: left! > right! ? "left" : "right",
+    leftRatio: ratio(left!),
+    rightRatio: ratio(right!),
+  };
 }
