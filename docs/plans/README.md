@@ -29,7 +29,9 @@ plan 建立、狀態改變、刪除時，都要同步更新這份 README。
 
 | 編號 | 標題 | 狀態 |
 |---|---|---|
+| [P001](P001-compare-page.md) | Flagg vs Tatum 數據比較頁 | 已確認（2026-12-16） |
 
 ## 待辦
 
-- （還沒有）
+- 每日自動更新數據（來源是 Basketball Reference，要先評估它的使用條款和抓取頻率）
+- 部署到 Vercel，接上 GitHub repo 讓合併後自動上線
