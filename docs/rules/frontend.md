@@ -7,6 +7,8 @@
 1. **裝或升級依賴後，`bun audit` 不能有任何漏洞回報；`bun.lock` 裡的 Vite 不能低於 8.4.2。**
    - 為什麼：Vite 在 2026-10 到 2026-12 連續公告多個漏洞（例如 GHSA-rq7h-c2jc-7f22、GHSA-vfpm-58rq-9qcg），8.3.2 以下和 8.4.0-beta.1 都受影響，dev server 可能把專案以外的檔案送出去。
    - 由什麼強制：無。Dev 在完成報告附上 `bun audit` 的輸出。
+   - `package.json` 的 `overrides` 把 `css-what` 固定在 `^8.1.0`：astro 依賴的 `svgo > css-select` 帶進 7.0.0，有三個 moderate 漏洞（GHSA-4x64-245j-54h4 等，修在 8.1.0）。這是跨大版本的 override，svgo 和 css-select 是照 7 寫的；等上游 svgo 升級到不再依賴 css-what 7 後移除，移除後要再跑 `bun audit` 和 `bun run build`。
+   - `typescript` 固定在 6：`astro check`（`bun run typecheck`）還不支援 TypeScript 7。等 Astro 支援後再升。
 
 2. **頁面上的數字只能來自數據檔，不能寫死在頁面或元件裡。數據檔要帶更新日期和來源。**
    - 為什麼：之後會每天自動更新，更新只改數據檔。數字散在別處就會有沒更新到的舊值。

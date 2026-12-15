@@ -4,6 +4,18 @@
 
 這份是給 AI agent 和新成員的入口。只放這個專案才有的事；所有專案共通的規則在全域的 AGENTS.md。
 
+## 常用指令
+
+| 要做的事 | 指令 |
+|---|---|
+| 安裝依賴 | `bun install` |
+| 本機啟動（<http://localhost:4321>） | `bun run dev` |
+| typecheck | `bun run typecheck` |
+| 測試 | `bun test` |
+| build（輸出到 `dist/`） | `bun run build` |
+| 預覽 build 結果 | `bun run preview` |
+| 依賴漏洞檢查 | `bun audit` |
+
 ## 動手前必讀
 
 - 新增或升級任何依賴、改頁面或數據檔之前 → [`docs/rules/frontend.md`](docs/rules/frontend.md)：依賴的漏洞檢查、數據檔和圖片的規定。

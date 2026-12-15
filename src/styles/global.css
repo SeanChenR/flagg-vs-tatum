@@ -146,7 +146,7 @@ img { display: block; max-width: 100%; }
   display: grid;
   place-items: center;
   font: 800 clamp(56px, 16vw, 130px)/1 var(--font-display);
-  color: color-mix(in srgb, var(--team) 40%, transparent);
+  color: color-mix(in srgb, var(--team) 65%, transparent);
   letter-spacing: 0.04em;
 }
 .hero__side--left { --team: var(--left); }
