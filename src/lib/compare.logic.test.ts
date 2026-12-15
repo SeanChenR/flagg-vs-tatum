@@ -26,4 +26,10 @@ describe("compareStat", () => {
     expect(compareStat(7.2, 7.2, "higher")).toEqual({ leader: null, leftRatio: 1, rightRatio: 1 });
     expect(compareStat(7.2, 7.2, "lower")).toEqual({ leader: null, leftRatio: 1, rightRatio: 1 });
   });
+
+  test("其中一方沒有值：不畫長條、不標領先", () => {
+    const none = { leader: null, leftRatio: null, rightRatio: null };
+    expect(compareStat(null, 25.7, "higher")).toEqual(none);
+    expect(compareStat(26.7, null, "lower")).toEqual(none);
+  });
 });
