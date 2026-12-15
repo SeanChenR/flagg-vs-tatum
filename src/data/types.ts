@@ -30,12 +30,9 @@ export interface Player {
   name: string;
   nameZh: string;
   team: string;
-  teamAbbr: string;
   /** NBA 官方 CDN 的網址（規則 3） */
   photoUrl: string;
   teamLogoUrl: string;
-  /** 隊色，頁面主題會再依深淺色調整 */
-  teamColor: string;
   stats: StatValues;
 }
 
