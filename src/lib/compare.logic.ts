@@ -11,11 +11,13 @@ export interface CompareResult {
 
 /** 用法：const r = compareStat(tatum.stats.bpm, flagg.stats.bpm, def.direction) */
 export function compareStat(left: number | null, right: number | null, direction: Direction): CompareResult {
-  const max = Math.max(left ?? 0, right ?? 0);
-  const ratio = (v: number) => (max > 0 && v > 0 ? v / max : 0);
-  return {
-    leader: direction === "none" || left === right ? null : ((left! > right!) === (direction === "higher")) ? "left" : "right",
-    leftRatio: ratio(left!),
-    rightRatio: ratio(right!),
-  };
+  if (left === null || right === null) return { leader: null, leftRatio: null, rightRatio: null };
+
+  // 長條：值 <= 0 是 0，其餘是值除以兩邊正值裡較大的那個
+  const max = Math.max(left, right, 0);
+  const ratio = (v: number) => (v > 0 ? v / max : 0);
+
+  const leader =
+    direction === "none" || left === right ? null : left > right === (direction === "higher") ? "left" : "right";
+  return { leader, leftRatio: ratio(left), rightRatio: ratio(right) };
 }
