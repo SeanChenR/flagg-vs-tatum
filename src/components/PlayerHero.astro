@@ -1,0 +1,54 @@
+---
+// 頁首：兩位球員的照片、姓名、球隊 logo 與對決視覺
+import type { Player } from "../data/types";
+
+interface Props {
+  left: Player;
+  right: Player;
+  /** 兩邊領先的項數 */
+  score: { left: number; right: number };
+  season: string;
+}
+const { left, right, score, season } = Astro.props;
+const sides = [
+  { key: "left", p: left },
+  { key: "right", p: right },
+] as const;
+const split = (name: string) => {
+  const i = name.lastIndexOf(" ");
+  return [name.slice(0, i), name.slice(i + 1)];
+};
+---
+<header class="hero">
+  <p class="hero__season">{season} NBA SEASON</p>
+  <div class="hero__grid">
+    {sides.map(({ key, p }) => {
+      const [first, last] = split(p.name);
+      return (
+        <section class={`hero__side hero__side--${key}`} aria-label={p.name}>
+          <img class="hero__logo" src={p.teamLogoUrl} alt="" width="400" height="400" onerror="this.remove()" />
+          <div class="hero__photo">
+            <span class="hero__initials" aria-hidden="true">{first[0]}{last[0]}</span>
+            <img src={p.photoUrl} alt={`${p.name} 的照片`} width="1040" height="760" onerror="this.remove()" />
+          </div>
+          <h1 class="hero__name">
+            <span class="hero__first">{first}</span>
+            <span class="hero__last">{last}</span>
+          </h1>
+          <p class="hero__team">
+            <img src={p.teamLogoUrl} alt="" width="22" height="22" onerror="this.remove()" />
+            <span>{p.team}</span>
+          </p>
+          <p class="hero__zh">{p.nameZh}</p>
+        </section>
+      );
+    })}
+    <div class="hero__vs" aria-label={`領先項數 ${score.left} 比 ${score.right}`}>
+      <span class="hero__vs-text" aria-hidden="true">VS</span>
+      <p class="hero__score" aria-hidden="true">
+        <b class="hero__score-left">{score.left}</b><i>:</i><b class="hero__score-right">{score.right}</b>
+      </p>
+      <p class="hero__score-label">領先項數</p>
+    </div>
+  </div>
+</header>

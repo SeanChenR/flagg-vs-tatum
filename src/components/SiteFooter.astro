@@ -1,0 +1,14 @@
+---
+// 頁尾：更新日期、來源連結、版本號
+interface Props {
+  updatedAt: string;
+  source: { name: string; url: string };
+  version: string;
+}
+const { updatedAt, source, version } = Astro.props;
+---
+<footer class="footer">
+  <p>數據更新日期 <time datetime={updatedAt}>{updatedAt}</time></p>
+  <p>來源 <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></p>
+  <p>版本 v{version}</p>
+</footer>

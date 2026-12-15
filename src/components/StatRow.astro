@@ -1,0 +1,45 @@
+---
+// 一項數據一列：中間名稱（有解釋的可展開浮層）、兩邊長條與數字
+import type { StatDef } from "../data/types";
+import { compareStat } from "../lib/compare.logic";
+import { formatStat } from "../lib/format";
+
+interface Props {
+  def: StatDef;
+  left: number | null;
+  right: number | null;
+}
+const { def, left, right } = Astro.props;
+const r = compareStat(left, right, def.direction);
+const sides = [
+  { key: "left", value: left, ratio: r.leftRatio },
+  { key: "right", value: right, ratio: r.rightRatio },
+] as const;
+const tipId = `tip-${def.key}`;
+---
+<div class="row" data-stat={def.key} data-leader={r.leader ?? "none"}>
+  <div class="row__label">
+    {def.explain ? (
+      <span class="tip">
+        <button type="button" class="tip__btn" aria-describedby={tipId}>
+          <span class="row__name">{def.label}</span>
+          <span class="row__abbr">{def.abbr}</span>
+        </button>
+        <span class="tip__body" role="tooltip" id={tipId}>{def.explain}</span>
+      </span>
+    ) : (
+      <span class="tip__btn tip__btn--plain">
+        <span class="row__name">{def.label}</span>
+        <span class="row__abbr">{def.abbr}</span>
+      </span>
+    )}
+  </div>
+  {sides.map(({ key, value, ratio }) => (
+    <div class={`side side--${key}${r.leader === key ? " is-lead" : ""}`}>
+      <span class="side__value">{formatStat(value, def.format)}</span>
+      <span class="side__track" aria-hidden="true">
+        {ratio !== null && <span class="side__bar" style={`--r:${ratio}`}></span>}
+      </span>
+    </div>
+  ))}
+</div>
