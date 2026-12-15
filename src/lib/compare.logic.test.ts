@@ -14,4 +14,11 @@ describe("compareStat", () => {
     expect(r.leftRatio).toBe(1);
     expect(r.rightRatio).toBeCloseTo(3.2 / 3.4, 10);
   });
+
+  test("不比高低：沒有領先者，長條照常畫", () => {
+    const r = compareStat(33, 30.3, "none");
+    expect(r.leader).toBeNull();
+    expect(r.leftRatio).toBe(1);
+    expect(r.rightRatio).toBeCloseTo(30.3 / 33, 10);
+  });
 });
