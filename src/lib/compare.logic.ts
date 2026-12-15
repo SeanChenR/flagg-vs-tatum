@@ -14,7 +14,7 @@ export function compareStat(left: number | null, right: number | null, direction
   const max = Math.max(left ?? 0, right ?? 0);
   const ratio = (v: number) => (max > 0 && v > 0 ? v / max : 0);
   return {
-    leader: direction === "none" ? null : ((left! > right!) === (direction === "higher")) ? "left" : "right",
+    leader: direction === "none" || left === right ? null : ((left! > right!) === (direction === "higher")) ? "left" : "right",
     leftRatio: ratio(left!),
     rightRatio: ratio(right!),
   };
