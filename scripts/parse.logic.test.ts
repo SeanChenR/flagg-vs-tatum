@@ -47,9 +47,29 @@ test("逐場保留客場輸球與零出手，忽略空命中率", () => {
   }]);
 });
 
+test("逐場缺少必要的正負值欄位時丟錯", () => {
+  const missing = away.replace(cells({ plus_minus: -6 }), "");
+  expect(() => parseGameLog(log(missing))).toThrow("plus_minus");
+});
+
+test("延長賽保留兩隊最終比分", () => {
+  const overtime = away.replace("L, 110-128", "W, 125-124 (OT)");
+  expect(parseGameLog(log(overtime))[0]).toMatchObject({ teamScore: 125, opponentScore: 124 });
+});
+
+const inactive = cells({ date: "2026-11-04", game_location: " ", opp_name_abbr: "MIL",
+  game_result: "W, 109-102", is_starter: "Inactive" });
+
+test("跳過重複表頭並保留前後兩場的順序", () => {
+  const html = log(away, inactive).replace("</tr><tr>", '</tr><tr class="thead"><th>日期</th></tr><tr>');
+  expect(parseGameLog(html).map(game => game.date)).toEqual(["2026-10-21", "2026-11-04"]);
+});
+
+test("無法辨識的未出賽標記不能當作正常未出賽", () => {
+  expect(() => parseGameLog(log(inactive.replace("Inactive", "Suspended")))).toThrow();
+});
+
 test("未出賽仍保留主場戰果", () => {
-  const inactive = cells({ date: "2026-11-04", game_location: " ", opp_name_abbr: "MIL",
-    game_result: "W, 109-102", is_starter: "Inactive" });
   expect(parseGameLog(log(away, inactive))[1]).toEqual({
     date: "2026-11-04", opponent: "MIL", away: false, teamScore: 109, opponentScore: 102, stats: null,
   });
