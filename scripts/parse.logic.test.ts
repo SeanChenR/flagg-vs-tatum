@@ -54,3 +54,7 @@ test("未出賽仍保留主場戰果", () => {
     date: "2026-11-04", opponent: "MIL", away: false, teamScore: 109, opponentScore: 102, stats: null,
   });
 });
+
+test("賽季三分命中率有欄位但無值時保留 null", () => {
+  expect(parseSeason(season.replace(".343", ""), "2026-27").threePct).toBeNull();
+});
