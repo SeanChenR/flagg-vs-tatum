@@ -46,3 +46,11 @@ test("逐場保留客場輸球與零出手，忽略空命中率", () => {
       fg: [10, 17], three: [0, 0], ft: [9, 12], plusMinus: -6 },
   }]);
 });
+
+test("未出賽仍保留主場戰果", () => {
+  const inactive = cells({ date: "2026-11-04", game_location: " ", opp_name_abbr: "MIL",
+    game_result: "W, 109-102", is_starter: "Inactive" });
+  expect(parseGameLog(log(away, inactive))[1]).toEqual({
+    date: "2026-11-04", opponent: "MIL", away: false, teamScore: 109, opponentScore: 102, stats: null,
+  });
+});
