@@ -6,7 +6,11 @@ function fields(row: string) {
   for (const [, key, content] of row.matchAll(/<td\b[^>]*data-stat="([^"]+)"[^>]*>(.*?)<\/td>/gs)) {
     values.set(key, content.replace(/<[^>]+>/g, "").trim());
   }
-  return (key: string) => Number(values.get(key));
+  return (key: string) => {
+    const value = values.get(key);
+    if (!value || !Number.isFinite(Number(value))) throw new Error(`Invalid ${key}`);
+    return Number(value);
+  };
 }
 
 export function parseSeason(html: string, season: string): StatValues {
