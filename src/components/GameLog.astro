@@ -1,10 +1,46 @@
 ---
-// 逐場紀錄區，切換球員並顯示各自出賽時的戰績與 GameTable。
+// 保留兩份靜態表格，載入腳本後才顯示球員切換鈕。
 import type { StatsFile, GameLogFile } from "../data/types";
+import GameTable from "./GameTable.astro";
 
 interface Props {
   players: StatsFile["players"];
   logs: GameLogFile["players"];
 }
-throw new Error("not implemented");
+const { players, logs } = Astro.props;
+const sides = ["left", "right"] as const;
 ---
+<section id="games" class="panel">
+  <div class="heading">
+    <h2>逐場紀錄 <em>Game Log</em></h2>
+    <div role="group" aria-label="選擇球員" hidden>
+      {sides.map(side => <button class={side} aria-controls={`log-${side}`}>
+        {players[side].name.split(" ").at(-1)}
+      </button>)}
+    </div>
+  </div>
+  {sides.map(side => <div class={side} id={`log-${side}`}>
+    <GameTable games={logs[side]} player={players[side]} />
+  </div>)}
+</section>
+<script>
+  const group = document.querySelector<HTMLElement>("#games [role=group]")!;
+  const buttons = group.querySelectorAll("button");
+  function select(active: HTMLButtonElement) {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button === active));
+      document.getElementById(button.getAttribute("aria-controls")!)!.hidden = button !== active;
+    }
+  }
+  buttons.forEach(button => button.addEventListener("click", () => select(button)));
+  select(buttons[0]);
+  group.hidden = false;
+  document.getElementById("games")!.classList.add("enhanced");
+</script>
+<style>
+  [role=group] { background: var(--tint); padding: 4px; border-radius: 9px; }
+  button { color: var(--muted); padding: 6px 18px; font: 600 1.1rem var(--display); border-radius: 6px; }
+  button[aria-pressed=true] { background: var(--panel); color: var(--team); box-shadow: 0 1px 4px #0002; }
+  button::before { content: ""; display:inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--team); }
+  @media (max-width: 600px) { button { padding: 5px 10px; } em { display:none; } }
+</style>
