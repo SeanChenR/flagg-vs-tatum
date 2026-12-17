@@ -1,54 +1,105 @@
 ---
-// 頁首：兩位球員的照片、姓名、球隊 logo 與對決視覺
-import type { Player } from "../data/types";
-
+// 球員摘要與走勢圖共用相同的出賽順序與隊色。
+import type { StatsFile, GameLogFile } from "../data/types";
+import { record } from "../lib/gameLog.logic";
+import { formatStat } from "../lib/format";
 interface Props {
-  left: Player;
-  right: Player;
-  /** 兩邊領先的項數 */
+  players: StatsFile["players"];
+  logs: GameLogFile["players"];
   score: { left: number; right: number };
-  season: string;
 }
-const { left, right, score, season } = Astro.props;
-const sides = [
-  { key: "left", p: left },
-  { key: "right", p: right },
-] as const;
-const split = (name: string) => {
-  const i = name.lastIndexOf(" ");
-  return [name.slice(0, i), name.slice(i + 1)];
-};
+const { players, logs, score } = Astro.props;
+const series = (["left", "right"] as const).map(side => ({
+  side, player: players[side], ...record(logs[side]),
+  points: logs[side].flatMap(game => game.stats ? [game.stats.pts] : []),
+}));
+const count = Math.max(...series.map(s => s.points.length));
+const peak = Math.max(...series.flatMap(s => s.points), 1);
+const step = Math.ceil(peak / 25) * 5;
+const x = (i: number) => i / Math.max(1, count - 1) * 100;
+const y = (pts: number) => 100 - pts / step * 20;
+const tickCount = Math.min(count, 6);
+const ticks = Array.from({ length: tickCount }, (_, i) => Math.round(i * (count - 1) / Math.max(1, tickCount - 1)));
 ---
-<header class="hero">
-  <p class="hero__season">{season} NBA SEASON</p>
-  <div class="hero__grid">
-    {sides.map(({ key, p }) => {
-      const [first, last] = split(p.name);
-      return (
-        <section class={`hero__side hero__side--${key}`} aria-label={p.name}>
-          <img class="hero__logo" src={p.teamLogoUrl} alt="" width="400" height="400" onerror="this.remove()" />
-          <div class="hero__photo">
-            <span class="hero__initials" aria-hidden="true">{first[0]}{last[0]}</span>
-            <img src={p.photoUrl} alt={`${p.name} 的照片`} width="1040" height="760" onerror="this.remove()" />
-          </div>
-          <h1 class="hero__name">
-            <span class="hero__first">{first}</span>
-            <span class="hero__last">{last}</span>
-          </h1>
-          <p class="hero__team">
-            <img src={p.teamLogoUrl} alt="" width="22" height="22" onerror="this.remove()" />
-            <span>{p.team}</span>
-          </p>
-          <p class="hero__zh">{p.nameZh}</p>
-        </section>
-      );
-    })}
-    <div class="hero__vs" aria-label={`領先項數 ${score.left} 比 ${score.right}`}>
-      <span class="hero__vs-text" aria-hidden="true">VS</span>
-      <p class="hero__score" aria-hidden="true">
-        <b class="hero__score-left">{score.left}</b><i>:</i><b class="hero__score-right">{score.right}</b>
-      </p>
-      <p class="hero__score-label">領先項數</p>
-    </div>
+<div class="overview">
+  <div class="profiles">
+    {series.map(({ side, player, wins, losses }) => (
+      <article class={side}>
+        <img class="crest" src={player.teamLogoUrl} alt="" onerror="this.remove()" />
+        <div class="portrait">
+          <b>{player.name.split(" ").map(part => part[0]).join("")}</b>
+          <img src={player.photoUrl} alt={player.name} onerror="this.remove()" />
+        </div>
+        <div class="bio">
+          <p><img src={player.teamLogoUrl} alt="" onerror="this.remove()" />{player.team}</p>
+          <h2>{player.name}</h2>
+          <div>{player.nameZh}</div>
+          <p class="record">出賽戰績 <strong>{wins} 勝 {losses} 敗</strong> <span>領先 {score[side]} 項</span></p>
+        </div>
+      </article>
+    ))}
   </div>
-</header>
+  <section class="panel trend">
+    <div class="heading"><h2>得分走勢 <em>Points</em></h2><span>依出賽順序</span></div>
+    <div class="legend">
+      {series.map(({ side, player }) => <div class={side}>
+        <span>{player.name.split(" ").at(-1)}</span>
+        <strong>{formatStat(player.stats.pts, "dec1")}</strong> 場均
+      </div>)}
+    </div>
+    <div class="plot" role="img" aria-label="兩位球員每次出賽的得分，詳細分數見逐場紀錄">
+      {Array.from({ length: 6 }, (_, i) => <div class="grid" style={`top:${i * 20}%`}><span>{(5-i)*step}</span></div>)}
+      {ticks.map(i => <span class="tick" style={`left:${x(i)}%`}>{i+1}</span>)}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {series.map(({ side, points }) => <polyline class={side} points={points.map((p,i) => `${x(i)},${y(p)}`).join(" ")} />)}
+      </svg>
+      {series.map(({ side, points, player }) => points.map((p,i) =>
+        <i class={side} style={`left:${x(i)}%;top:${y(p)}%`} title={`${player.name} 第 ${i+1} 場 · ${p} 分`} />))}
+    </div>
+  </section>
+</div>
+<style>
+  .overview { display: grid; grid-template-columns: 2fr 3fr; gap: 18px; }
+  .profiles { display: grid; gap: 14px; }
+  article { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: white; }
+  article.left { background: linear-gradient(110deg,#03362b,#00754d 65%,#039460); }
+  article.right { background: linear-gradient(110deg,#06244c,#0754ae 65%,#087ad8); }
+  .crest { position: absolute; width: 65%; right: -9%; top: -28%; opacity: .20; filter: grayscale(1); z-index: -2; }
+  .portrait { position: absolute; bottom: 0; right: 0; width: 42%; height: 100%; z-index: -1; display:grid; place-items:center; }
+  .portrait b { font: 800 3rem var(--display); opacity:.22; }
+  .portrait img { position: absolute; bottom: -3%; height: 100%; }
+  .bio { padding: 16px 20px; font-size: .8rem; }
+  .bio img { width: 22px; height:22px; background: white; border-radius: 50%; }
+  .bio h2 { font: 800 clamp(1.8rem,3vw,2.35rem)/1.1 var(--display); text-transform: uppercase; margin: 5px 0 2px; }
+  p { display:flex; align-items:center; gap:7px; }
+  .record { margin-top: 14px; }
+  .record span { border-left:1px solid #ffffff70; padding-left: 9px; margin-left: 2px; }
+  .trend { display: flex; flex-direction: column; }
+  .heading span, .legend, .plot { color: var(--muted); font-size: .85rem; }
+  .legend { display:flex; gap: 30px; align-items: baseline; padding: 0 24px; }
+  .legend span { font: 600 1.15rem var(--display); color: var(--text); }
+  .legend strong { font: 800 2.2rem var(--display); margin: 0 3px; color: var(--team); }
+  .legend span::before { content:""; display:inline-block; width: 9px; height:9px; background:var(--team); margin-right: 6px; }
+  .left span::before, i.left { border-radius: 50%; }
+  .plot { position:relative; margin: 22px 30px 42px 50px; flex: 1; min-height: 152px; }
+  .grid { position:absolute; width:100%; border-top: 1px dashed var(--line); }
+  .grid span { position:absolute; right: calc(100% + 12px); transform:translateY(-55%); }
+  .tick { position:absolute; top:calc(100% + 8px); transform: translateX(-50%); }
+  svg { position: absolute; width:100%; height:100%; overflow:visible; }
+  polyline { fill:none; stroke:var(--team); stroke-width:2.5; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  i { position:absolute; width:7px; height:7px; background:var(--team); transform:translate(-50%,-50%); }
+  @media (max-width: 980px) {
+    .overview { grid-template-columns: 1fr; }
+    .profiles { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .profiles { grid-template-columns: 1fr; gap:10px; }
+    .bio { padding: 12px 14px; }
+    .record { margin-top: 8px; font-size:.75rem; }
+    .portrait { right:-3%; }
+    .legend { gap:18px; padding:0 14px; font-size:.75rem; }
+    .legend strong { font-size:1.7rem; }
+    .plot { margin:18px 20px 36px 36px; min-height:130px; }
+    i { width:5px; height:5px; }
+  }
+</style>

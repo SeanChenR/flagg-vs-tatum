@@ -12,8 +12,9 @@ interface Props {
 }
 const { title, en, defs, left, right } = Astro.props;
 ---
-<section class="section" aria-label={title}>
-  <h2 class="section__title"><span>{title}</span><em>{en}</em></h2>
+<section class="panel" aria-label={title}>
+  <div class="heading"><h2>{title} <em>{en}</em></h2></div>
+  <div class="row labels"><span>指標</span><b class="left">{left.name.split(" ").at(-1)}</b><b class="right">{right.name.split(" ").at(-1)}</b></div>
   <div class="section__rows">
     {defs.map((def) => <StatRow def={def} left={left.stats[def.key]} right={right.stats[def.key]} />)}
   </div>

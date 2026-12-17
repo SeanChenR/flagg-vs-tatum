@@ -1,5 +1,5 @@
 ---
-// 一項數據一列：中間名稱（有解釋的可展開浮層）、兩邊長條與數字
+// 一項數據一列：指標名稱與兩位球員的數值，標示領先者
 import type { StatDef } from "../data/types";
 import { compareStat } from "../lib/compare.logic";
 import { formatStat } from "../lib/format";
@@ -12,8 +12,8 @@ interface Props {
 const { def, left, right } = Astro.props;
 const r = compareStat(left, right, def.direction);
 const sides = [
-  { key: "left", value: left, ratio: r.leftRatio },
-  { key: "right", value: right, ratio: r.rightRatio },
+  { key: "left", value: left },
+  { key: "right", value: right },
 ] as const;
 const tipId = `tip-${def.key}`;
 ---
@@ -21,7 +21,7 @@ const tipId = `tip-${def.key}`;
   <div class="row__label">
     {def.explain ? (
       <span class="tip">
-        <button type="button" class="tip__btn" aria-describedby={tipId}>
+        <button type="button" class="tip__btn" aria-expanded="false" aria-controls={tipId} aria-describedby={tipId}>
           <span class="row__name">{def.label}</span>
           <span class="row__abbr">{def.abbr}</span>
         </button>
@@ -34,12 +34,9 @@ const tipId = `tip-${def.key}`;
       </span>
     )}
   </div>
-  {sides.map(({ key, value, ratio }) => (
-    <div class={`side side--${key}${r.leader === key ? " is-lead" : ""}`}>
+  {sides.map(({ key, value }) => (
+    <div class={`side ${key}${r.leader === key ? " is-lead" : ""}`}>
       <span class="side__value">{formatStat(value, def.format)}</span>
-      <span class="side__track" aria-hidden="true">
-        {ratio !== null && <span class="side__bar" style={`--r:${ratio}`}></span>}
-      </span>
     </div>
   ))}
 </div>

@@ -1,5 +1,5 @@
 ---
-// 單頁：頁首、傳統數據區、進階數據區、頁尾
+// 單頁：球員概況、逐場紀錄與賽季比較
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/barlow/500.css";
@@ -7,13 +7,16 @@ import "../styles/global.css";
 import pkg from "../../package.json";
 import statsFile from "../data/stats.json";
 import { STAT_DEFS } from "../data/statDefs";
-import type { StatsFile } from "../data/types";
+import GameLog from "../components/GameLog.astro";
+import gameLog from "../data/gameLog.json";
+import type { GameLogFile, StatsFile } from "../data/types";
 import { compareStat } from "../lib/compare.logic";
 import PlayerHero from "../components/PlayerHero.astro";
 import StatSection from "../components/StatSection.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
+const logs = (gameLog as GameLogFile).players;
 const data = statsFile as StatsFile;
 const { left, right } = data.players;
 const leads = STAT_DEFS.map((d) => compareStat(left.stats[d.key], right.stats[d.key], d.direction).leader);
@@ -36,11 +39,24 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
     </script>
   </head>
   <body>
-    <ThemeToggle />
-    <PlayerHero left={left} right={right} score={score} season={data.season} />
-    <main class="main">
-      <StatSection title="傳統數據" en="Traditional" defs={STAT_DEFS.filter((d) => d.group === "traditional")} left={left} right={right} />
-      <StatSection title="進階數據" en="Advanced" defs={STAT_DEFS.filter((d) => d.group === "advanced")} left={left} right={right} />
+    <header>
+      <h1>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" /><path d="M2 16h28M16 2v28M6 6q12 10 0 20M26 6q-12 10 0 20" />
+        </svg>
+        COURTSIDE
+      </h1>
+      <span>{data.season} NBA 例行賽</span>
+      <nav><a href="#games">逐場紀錄</a><a href="#compare">賽季比較</a></nav>
+      <ThemeToggle />
+    </header>
+    <main>
+      <PlayerHero players={data.players} logs={logs} score={score} />
+      <GameLog players={data.players} logs={logs} />
+      <div id="compare">
+        <StatSection title="傳統數據" en="Traditional" defs={STAT_DEFS.filter((d) => d.group === "traditional")} left={left} right={right} />
+        <StatSection title="進階數據" en="Advanced" defs={STAT_DEFS.filter((d) => d.group === "advanced")} left={left} right={right} />
+      </div>
     </main>
     <SiteFooter updatedAt={data.updatedAt} source={data.source} version={pkg.version} />
     <script>
@@ -48,13 +64,16 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
       // Esc、點浮層以外的地方、移出、失去焦點會關。
       const tips = () => document.querySelectorAll<HTMLElement>(".tip");
       const tipOf = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>(".tip");
-      const set = (tip: HTMLElement, open: boolean) => tip.toggleAttribute("data-open", open);
+      function set(tip: HTMLElement, open: boolean) {
+        tip.toggleAttribute("data-open", open);
+        tip.querySelector("button")!.setAttribute("aria-expanded", String(open));
+      }
       const closeAll = (except?: Element | null) => tips().forEach((t) => t !== except && set(t, false));
       // 能 hover 的裝置用 hover 開關；不能 hover 的（手機）用點擊切換
       const canHover = matchMedia("(hover: hover)");
       document.addEventListener("pointerover", (e) => {
         const tip = tipOf(e);
-        if (tip && canHover.matches) set(tip, true);
+        if (tip && canHover.matches) { closeAll(tip); set(tip, true); }
       });
       document.addEventListener("pointerout", (e) => {
         const tip = tipOf(e);
@@ -66,7 +85,7 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
       document.addEventListener("keydown", () => (byPointer = false), true);
       document.addEventListener("focusin", (e) => {
         const tip = tipOf(e);
-        if (tip && !byPointer) set(tip, true);
+        if (tip && !byPointer) { closeAll(tip); set(tip, true); }
       });
       document.addEventListener("focusout", (e) => {
         const tip = tipOf(e);
@@ -75,7 +94,7 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
       document.addEventListener("click", (e) => {
         const tip = tipOf(e);
         closeAll(tip);
-        if (tip && !canHover.matches) set(tip, !tip.hasAttribute("data-open"));
+        if (tip && (e.target as Element).closest("button") && (!canHover.matches || e.detail === 0)) set(tip, !tip.hasAttribute("data-open"));
       });
       document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
     </script>

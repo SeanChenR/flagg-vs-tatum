@@ -19,6 +19,7 @@ const sides = ["left", "right"] as const;
       </button>)}
     </div>
   </div>
+  <p>左右滑動看完整數據 ↔</p>
   {sides.map(side => <div class={side} id={`log-${side}`}>
     <GameTable games={logs[side]} player={players[side]} />
   </div>)}
@@ -38,6 +39,10 @@ const sides = ["left", "right"] as const;
   document.getElementById("games")!.classList.add("enhanced");
 </script>
 <style>
+  p { display: none; }
+  @media (max-width: 950px) {
+    p { display: block; margin: -4px 14px 12px; font-size: .8rem; color: var(--muted); }
+  }
   [role=group] { background: var(--tint); padding: 4px; border-radius: 9px; }
   button { color: var(--muted); padding: 6px 18px; font: 600 1.1rem var(--display); border-radius: 6px; }
   button[aria-pressed=true] { background: var(--panel); color: var(--team); box-shadow: 0 1px 4px #0002; }
