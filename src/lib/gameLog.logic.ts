@@ -8,5 +8,9 @@ export function record(games: Game[]): { wins: number; losses: number } {
 }
 
 export function averages(games: Game[]): { pts: number; trb: number; ast: number } | null {
-  throw new Error("not implemented");
+  const played = games.map(game => game.stats).filter(stats => stats !== null);
+  if (!played.length) return null;
+  const mean = (key: "pts" | "trb" | "ast") =>
+    played.reduce((sum, stats) => sum + stats[key], 0) / played.length;
+  return { pts: mean("pts"), trb: mean("trb"), ast: mean("ast") };
 }
