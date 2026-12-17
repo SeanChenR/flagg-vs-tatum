@@ -29,3 +29,20 @@ test("只取指定賽季的傳統與進階數據", () => {
 test("缺少必要數據時指出欄位", () => {
   expect(() => parseSeason(season.replace('data-stat="per"', ''), "2026-27")).toThrow("per");
 });
+
+function log(...rows: string[]) {
+  return `<table id="player_game_log_reg"><tbody>${rows.map(r => `<tr>${r}</tr>`).join("")}</tbody></table>`;
+}
+const away = cells({
+  date: "<a>2026-10-21</a>", game_location: "@", opp_name_abbr: "HOU",
+  game_result: "L, 110-128", mp: "32:56", pts: 29, trb: 5, ast: 2, stl: 3, blk: 1,
+  tov: 4, fg: 10, fga: 17, fg3: 0, fg3a: 0, fg3_pct: "", ft: 9, fta: 12, plus_minus: -6,
+});
+
+test("逐場保留客場輸球與零出手，忽略空命中率", () => {
+  expect(parseGameLog(log(away))).toEqual([{
+    date: "2026-10-21", opponent: "HOU", away: true, teamScore: 110, opponentScore: 128,
+    stats: { mp: "32:56", pts: 29, trb: 5, ast: 2, stl: 3, blk: 1, tov: 4,
+      fg: [10, 17], three: [0, 0], ft: [9, 12], plusMinus: -6 },
+  }]);
+});
