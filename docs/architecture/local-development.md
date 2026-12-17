@@ -3,7 +3,7 @@
 > **什麼時候要讀**：要在本機把專案跑起來、驗證改動是否真的有效時。
 > Dev 和 Reviewer 驗證時都照這份做。**只寫實際跑過、確定可行的步驟。** 照著做失敗時，修正這份文件。
 
-最後確認可行：2026-12-16
+最後確認可行：2026-12-18
 
 ## 需要先裝的
 
@@ -27,9 +27,9 @@
 
 ## 測試資料
 
-- 頁面上所有數字都來自 `src/data/stats.json`（換球員或更新數據只改這個檔案，改完要重新 build）。
+- 賽季平均在 `src/data/stats.json`，例行賽逐場紀錄在 `src/data/gameLog.json`。改完要重新 build。
 - 某項沒有值時填 `null`，頁面會顯示「—」。
-- 數據是手動從 Basketball Reference 球員頁抄下來的；沒有自動抓取的腳本。
+- 手動執行 `bun run update` 會依序讀取 Basketball Reference 的四頁資料，完成後用 `bun test` 比對場均。除錯時請重用本機快取，避免重複連線。
 
 ## 怎麼驗證各種改動
 
@@ -39,7 +39,8 @@
 | 型別、元件 | `bun run typecheck` |
 | 畫面、主題、浮層 | 啟動預覽後用 Orca 瀏覽器開頁面截圖（`orca tab create --url ...`、`orca screenshot`）。 |
 | 深淺色 | `orca set media --color-scheme dark` 或 `light` 後重新載入；切換鈕、重新整理後的選擇存在 `localStorage.theme`，要重設時 `localStorage.clear()`。 |
-| 手機寬度 | Orca 的 `orca set device` 沒有 375px 的選項；在頁面用 `orca eval` 放一個 375px 寬的 `<iframe src="/">` 檢查 `scrollWidth` 與截圖。 |
+| 手機寬度 | 用 `orca viewport --page <頁面 ID> --width 375 --height 812 --mobile`，重新整理後以 `orca eval --page <頁面 ID> --expression '[document.documentElement.scrollWidth,document.documentElement.clientWidth]'` 檢查寬度。完成後用 `orca viewport --page <頁面 ID> --reset`。 |
+| 逐場紀錄 | 桌面用 Tab 選取球員再按 Enter 或空白鍵切換。手機橫捲到正負值欄，垂直捲到開季，確認第一欄與表頭固定。 |
 | 數據檔、頁尾 | 改 `stats.json` 或 `package.json` 的 `version` 後重新 `bun run build`，檢查 `dist/index.html`。 |
 
 ## 外部服務

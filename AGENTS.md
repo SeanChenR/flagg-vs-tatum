@@ -9,6 +9,7 @@
 | 要做的事 | 指令 |
 |---|---|
 | 安裝依賴 | `bun install` |
+| 手動更新賽季平均和逐場紀錄（會連線 Basketball Reference） | `bun run update` |
 | 本機啟動（<http://localhost:4321>） | `bun run dev` |
 | typecheck | `bun run typecheck` |
 | 測試 | `bun test` |
