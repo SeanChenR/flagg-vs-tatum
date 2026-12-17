@@ -22,12 +22,13 @@ function fields(row: string) {
 export function parseSeason(html: string, season: string): StatValues {
   const year = Number(season.slice(0, 4)) + 1;
   const rows = [...html.matchAll(/<tr id="(per_game_stats|advanced)\.(\d+)"[^>]*>(.*?)<\/tr>/gs)];
-  const { n } = fields(rows.filter(row => Number(row[2]) === year).map(row => row[3]).join(""));
+  const { n, text } = fields(rows.filter(row => Number(row[2]) === year).map(row => row[3]).join(""));
+  const rate = (key: string) => text(key) === "" ? null : n(key);
   return {
     g: n("games"), mp: n("mp_per_g"), pts: n("pts_per_g"), trb: n("trb_per_g"),
     ast: n("ast_per_g"), stl: n("stl_per_g"), blk: n("blk_per_g"), tov: n("tov_per_g"),
-    fgPct: n("fg_pct"), threePct: n("fg3_pct"), ftPct: n("ft_pct"), efgPct: n("efg_pct"),
-    per: n("per"), tsPct: n("ts_pct"), usgPct: n("usg_pct"), astPct: n("ast_pct"),
+    fgPct: rate("fg_pct"), threePct: rate("fg3_pct"), ftPct: rate("ft_pct"), efgPct: rate("efg_pct"),
+    per: n("per"), tsPct: rate("ts_pct"), usgPct: n("usg_pct"), astPct: n("ast_pct"),
     trbPct: n("trb_pct"), ws: n("ws"), ws48: n("ws_per_48"), obpm: n("obpm"),
     dbpm: n("dbpm"), bpm: n("bpm"), vorp: n("vorp"),
   };
