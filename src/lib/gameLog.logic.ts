@@ -2,7 +2,9 @@
 import type { Game } from "../data/types";
 
 export function record(games: Game[]): { wins: number; losses: number } {
-  throw new Error("not implemented");
+  const played = games.filter(game => game.stats);
+  const wins = played.filter(game => game.teamScore > game.opponentScore).length;
+  return { wins, losses: played.length - wins };
 }
 
 export function averages(games: Game[]): { pts: number; trb: number; ast: number } | null {
