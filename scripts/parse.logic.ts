@@ -6,17 +6,23 @@ function fields(row: string) {
   for (const [, key, content] of row.matchAll(/<td\b[^>]*data-stat="([^"]+)"[^>]*>(.*?)<\/td>/gs)) {
     values.set(key, content.replace(/<[^>]+>/g, "").trim());
   }
-  return (key: string) => {
+  const n = (key: string) => {
     const value = values.get(key);
     if (!value || !Number.isFinite(Number(value))) throw new Error(`Invalid ${key}`);
     return Number(value);
   };
+  function text(key: string) {
+    const value = values.get(key);
+    if (value === undefined) throw new Error(`Missing ${key}`);
+    return value;
+  }
+  return { n, text };
 }
 
 export function parseSeason(html: string, season: string): StatValues {
   const year = Number(season.slice(0, 4)) + 1;
   const rows = [...html.matchAll(/<tr id="(per_game_stats|advanced)\.(\d+)"[^>]*>(.*?)<\/tr>/gs)];
-  const n = fields(rows.filter(row => Number(row[2]) === year).map(row => row[3]).join(""));
+  const { n } = fields(rows.filter(row => Number(row[2]) === year).map(row => row[3]).join(""));
   return {
     g: n("games"), mp: n("mp_per_g"), pts: n("pts_per_g"), trb: n("trb_per_g"),
     ast: n("ast_per_g"), stl: n("stl_per_g"), blk: n("blk_per_g"), tov: n("tov_per_g"),
@@ -28,5 +34,29 @@ export function parseSeason(html: string, season: string): StatValues {
 }
 
 export function parseGameLog(html: string): Game[] {
-  throw new Error("not implemented");
+  const table = html.match(/<table\b[^>]*id="player_game_log_reg"[^>]*>(.*?)<\/table>/s)?.[1];
+  const body = table?.match(/<tbody>(.*?)<\/tbody>/s)?.[1] ?? "";
+  const rows = [...body.matchAll(/<tr\b([^>]*)>(.*?)<\/tr>/gs)].filter(row => !row[1].includes('class="thead"'));
+  if (!rows.length) throw new Error("Missing game log");
+  return rows.map(([, , row]) => {
+    const { n, text } = fields(row);
+    const score = text("game_result").match(/^[WL], (\d+)-(\d+)(?: \(\d*OT\))?$/);
+    if (!score) throw new Error("Invalid game_result");
+    const date = text("date");
+    const opponent = text("opp_name_abbr");
+    const location = text("game_location");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !opponent || !["", "@"].includes(location)) {
+      throw new Error("Invalid game");
+    }
+    const mp = text("mp");
+    if (!/^\d+:[0-5]\d$/.test(mp)) throw new Error("Invalid mp");
+    return {
+      date, opponent, away: location === "@", teamScore: Number(score[1]), opponentScore: Number(score[2]),
+      stats: {
+        mp, pts: n("pts"), trb: n("trb"), ast: n("ast"), stl: n("stl"), blk: n("blk"), tov: n("tov"),
+        fg: [n("fg"), n("fga")], three: [n("fg3"), n("fg3a")], ft: [n("ft"), n("fta")],
+        plusMinus: n("plus_minus"),
+      },
+    };
+  });
 }
