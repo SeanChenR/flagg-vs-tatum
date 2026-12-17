@@ -16,3 +16,7 @@ const games: Game[] = [
 test("出賽戰績排除缺席的勝場", () => {
   expect(record(games)).toEqual({ wins: 1, losses: 1 });
 });
+
+test("場均得分、籃板、助攻的分母不包含未出賽", () => {
+  expect(averages(games)).toEqual({ pts: 10.5, trb: 4, ast: 3 });
+});
