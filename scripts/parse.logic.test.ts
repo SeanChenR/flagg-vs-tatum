@@ -25,3 +25,7 @@ test("只取指定賽季的傳統與進階數據", () => {
     obpm: 5.5, dbpm: 1.1, bpm: 6.6, vorp: 1.8,
   });
 });
+
+test("缺少必要數據時指出欄位", () => {
+  expect(() => parseSeason(season.replace('data-stat="per"', ''), "2026-27")).toThrow("per");
+});
