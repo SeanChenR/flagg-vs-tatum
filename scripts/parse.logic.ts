@@ -16,7 +16,7 @@ function fields(row: string) {
     if (value === undefined) throw new Error(`Missing ${key}`);
     return value;
   }
-  return { n, text };
+  return { n, text, status: values.get("is_starter") };
 }
 
 export function parseSeason(html: string, season: string): StatValues {
@@ -39,7 +39,7 @@ export function parseGameLog(html: string): Game[] {
   const rows = [...body.matchAll(/<tr\b([^>]*)>(.*?)<\/tr>/gs)].filter(row => !row[1].includes('class="thead"'));
   if (!rows.length) throw new Error("Missing game log");
   return rows.map(([, , row]) => {
-    const { n, text } = fields(row);
+    const { n, text, status } = fields(row);
     const score = text("game_result").match(/^[WL], (\d+)-(\d+)(?: \(\d*OT\))?$/);
     if (!score) throw new Error("Invalid game_result");
     const date = text("date");
@@ -48,10 +48,16 @@ export function parseGameLog(html: string): Game[] {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !opponent || !["", "@"].includes(location)) {
       throw new Error("Invalid game");
     }
+    const game = {
+      date, opponent, away: location === "@", teamScore: Number(score[1]), opponentScore: Number(score[2]),
+    };
+    if (status && /^(Inactive|Did Not Play|Did Not Dress|Not With Team|Player Suspended)$/i.test(status)) {
+      return { ...game, stats: null };
+    }
     const mp = text("mp");
     if (!/^\d+:[0-5]\d$/.test(mp)) throw new Error("Invalid mp");
     return {
-      date, opponent, away: location === "@", teamScore: Number(score[1]), opponentScore: Number(score[2]),
+      ...game,
       stats: {
         mp, pts: n("pts"), trb: n("trb"), ast: n("ast"), stl: n("stl"), blk: n("blk"), tov: n("tov"),
         fg: [n("fg"), n("fga")], three: [n("fg3"), n("fg3a")], ft: [n("ft"), n("fta")],
