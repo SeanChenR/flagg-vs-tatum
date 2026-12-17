@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "update": "bun scripts/update.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

@@ -45,3 +45,29 @@ export interface StatsFile {
   /** 左邊 Tatum、右邊 Flagg */
   players: { left: Player; right: Player };
 }
+
+export interface Game {
+  date: string;
+  opponent: string;
+  away: boolean;
+  teamScore: number;
+  opponentScore: number;
+  /** 未出賽仍保留球隊比分。 */
+  stats: {
+    mp: string;
+    pts: number;
+    trb: number;
+    ast: number;
+    stl: number;
+    blk: number;
+    tov: number;
+    fg: [made: number, attempted: number];
+    three: [made: number, attempted: number];
+    ft: [made: number, attempted: number];
+    plusMinus: number;
+  } | null;
+}
+
+export interface GameLogFile extends Pick<StatsFile, "season" | "updatedAt" | "source"> {
+  players: Record<keyof StatsFile["players"], Game[]>;
+}
