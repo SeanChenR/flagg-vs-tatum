@@ -29,7 +29,7 @@
 
 - 賽季平均在 `src/data/stats.json`，例行賽逐場紀錄在 `src/data/gameLog.json`。改完要重新 build。
 - 某項沒有值時填 `null`，頁面會顯示「—」。
-- 手動執行 `bun run update` 會依序讀取 Basketball Reference 的四頁資料，完成後用 `bun test` 比對場均。除錯時請重用本機快取，避免重複連線。
+- 手動執行 `bun run update` 會依序讀取 Basketball Reference 的四頁資料，完成後用 `bun test` 比對場均。指令沒有快取，每次執行都會重新連線四次；除錯解析時，把頁面存到 `.scratch/` 再直接呼叫 `scripts/parse.logic.ts`，不要重複執行指令。
 
 ## 怎麼驗證各種改動
 
