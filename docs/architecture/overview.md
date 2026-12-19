@@ -1,6 +1,6 @@
 # 系統概觀
 
-Astro 在建置時把兩份 JSON 和數據定義轉成單頁 HTML，部署在 Vercel。瀏覽器只向 NBA 官方 CDN 載入球員照與隊徽，無需即時讀取比賽資料。
+Astro 在建置時用兩份 JSON 和數據定義產生兩個靜態頁面，部署在 Vercel。瀏覽器只向 NBA 官方 CDN 載入球員照與隊徽，無需即時讀取比賽資料。
 
 ## 更新資料
 
@@ -11,7 +11,12 @@ Astro 在建置時把兩份 JSON 和數據定義轉成單頁 HTML，部署在 Ve
 
 ## 頁面
 
-- `src/pages/index.astro` 在繪製前讀取 `localStorage.theme`，沒有手動設定時採用系統主題。頁尾從數據檔與 `package.json` 取得日期、來源與版本。
-- `PlayerHero` 顯示球員、戰績與領先項數。SVG 以各自實際出賽順序繪製得分。`src/lib/gameLog.logic.ts` 計算戰績與場均時跳過未出賽場次。
-- `GameLog` 預設輸出兩份 `GameTable`，腳本載入後才啟用球員切換。表格由最新一場開始，固定對手欄與表頭，比分以球員所屬球隊在前。
-- `StatSection` 與 `StatRow` 依 `src/data/statDefs.ts` 顯示傳統和進階數據。`src/lib/compare.logic.ts` 判斷領先者，失誤越低越好，出賽、上場時間、使用率不比高低，平手或缺值不加亮。進階解釋支援滑鼠移入、鍵盤聚焦與觸控，按 Esc 或點別處可關閉。
+頂部的「長條比較」和「儀表板」是一般連結，以 `aria-current="page"` 標示所在頁面。切換時重新載入整頁，不需要 JavaScript，也不記錄上次的版面。
+
+- `/`（`src/pages/index.astro`）使用 `src/components/classic/` 的 `PlayerHero` 顯示球員對決與領先項數，`StatSection` 和 `StatRow` 用長條比較賽季數據。
+- `/dashboard`（`src/pages/dashboard.astro`）使用 `src/components/dashboard/` 的 `PlayerHero` 顯示球員卡、戰績、領先項數與 SVG 得分走勢，`StatSection` 和 `StatRow` 並列傳統與進階數據。只有這頁讀取逐場紀錄，`src/lib/gameLog.logic.ts` 計算戰績與場均時跳過未出賽場次。
+- 儀表板的 `GameLog` 預設輸出兩份 `GameTable`，腳本載入後才啟用球員切換。表格由最新一場開始，固定對手欄與表頭，比分以球員所屬球隊在前。
+
+兩頁只載入各自元件資料夾的 `global.css`。共用的 `ThemeInit` 在繪製前讀取 `localStorage.theme`，沒有手動設定時採用系統主題。`ThemeToggle` 儲存選擇，`SiteFooter` 從數據檔與 `package.json` 取得日期、來源與版本。
+
+兩頁共用 `stats.json`、`src/data/statDefs.ts` 的 23 項定義與 `src/lib/format.ts` 的格式化規則。`src/lib/compare.logic.ts` 判斷領先者，失誤越低越好，出賽、上場時間、使用率不比高低，平手或缺值不加亮。進階解釋支援滑鼠移入、鍵盤聚焦與觸控，按 Esc 或點別處可關閉。
