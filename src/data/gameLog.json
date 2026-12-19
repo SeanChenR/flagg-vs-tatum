@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -726,6 +726,35 @@
           ],
           "plusMinus": 9
         }
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "UTA",
+        "away": false,
+        "teamScore": 144,
+        "opponentScore": 129,
+        "stats": {
+          "mp": "30:22",
+          "pts": 35,
+          "trb": 6,
+          "ast": 11,
+          "stl": 2,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            11,
+            21
+          ],
+          "three": [
+            7,
+            11
+          ],
+          "ft": [
+            6,
+            6
+          ],
+          "plusMinus": 28
+        }
       }
     ],
     "right": [
@@ -1431,6 +1460,35 @@
             20
           ],
           "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "opponent": "PHI",
+        "away": true,
+        "teamScore": 108,
+        "opponentScore": 111,
+        "stats": {
+          "mp": "39:18",
+          "pts": 19,
+          "trb": 13,
+          "ast": 13,
+          "stl": 1,
+          "blk": 2,
+          "tov": 10,
+          "fg": [
+            7,
+            20
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            4,
+            4
+          ],
+          "plusMinus": -13
         }
       }
     ]
