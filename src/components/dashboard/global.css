@@ -1,0 +1,99 @@
+/* 深淺主題、共用版面與賽季比較 */
+:root {
+  --display: "Barlow Condensed", "PingFang TC", sans-serif;
+  --bg:#f0f3f7; --panel:#fff; --text:#132036; --muted:#516177;
+  --line:#d9e1eb; --tint:#edf2f7;
+  --left:#00673e; --right:#0758ab; --loss:#ac2737;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#0a101a; --panel:#111c2a; --text:#f2f7ff; --muted:#acbed3;
+  --line:#2a394d; --tint:#1b293b;
+  --left:#55e9a7; --right:#75baff; --loss:#ff929b;
+}
+.left { --team:var(--left); }
+.right { --team:var(--right); }
+* { box-sizing:border-box; }
+body {
+  max-width:1240px; margin:auto; padding:0 32px;
+  background:var(--bg); color:var(--text);
+  font:500 1rem/1.4 Barlow,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+h1,h2,p { margin:0; }
+button { border:none; cursor:pointer; padding:0; background:none; color:inherit; font:inherit; }
+a { color:inherit; text-underline-offset:4px; }
+:focus-visible { outline:3px solid var(--right); outline-offset:2px; }
+header, header nav, h1, .heading, .footer { display:flex; align-items:center; }
+header { gap:22px; min-height:84px; }
+h1 { font:800 1.8rem var(--display); gap:10px; letter-spacing:.03em; }
+h1 svg { width:32px; stroke:var(--bg); stroke-width:1.6; fill:var(--text); transform:rotate(-30deg); }
+header span { color:var(--muted); font-size:.95rem; border-left:1px solid var(--line); padding-left:20px; }
+header nav { margin-left:auto; gap:25px; font-weight:600; font-size:.92rem; }
+header nav a { text-decoration:none; }
+header nav a:hover { text-decoration:underline; }
+.theme-toggle { border:1px solid var(--line); border-radius:50%; background:var(--panel); padding:10px; }
+.icon { display:block; width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; }
+.icon-sun, [data-theme=dark] .icon-moon { display:none; }
+[data-theme=dark] .icon-sun { display:block; }
+main { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; }
+.panel { background:var(--panel); border-radius:16px; border:1px solid var(--line); min-width:0; box-shadow:0 4px 12px #03112605; }
+.heading { justify-content:space-between; padding:17px 22px; }
+h2 { font-size:1.22rem; }
+em { font:600 .94rem var(--display); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-left:6px; }
+#games, #compare { scroll-margin-top:12px; }
+#games { overflow:hidden; }
+#games:focus-within { outline:2px solid var(--right); }
+#compare { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+.row { display:grid; grid-template-columns: minmax(0,1fr) 22% 22%; align-items:center; padding:0 20px; min-height:49px; border-top:1px solid var(--line); }
+.labels { background:var(--tint); font-size:.84rem; color:var(--muted); border:none; min-height:36px; }
+.labels b { text-align:center; color:var(--team); font:600 1.12rem var(--display); }
+.side { text-align:center; font-variant-numeric:tabular-nums; font-size:1.1rem; }
+.is-lead .side__value { display:inline-block; color:var(--team); background:color-mix(in srgb,var(--team) 11%,transparent); border-radius:6px; padding:3px 6px; min-width:70%; font-weight:bold; }
+.row__label { font-size:.93rem; }
+.row__abbr { color:var(--muted); font:600 .96rem var(--display); margin-left:4px; }
+.tip { position:relative; display:inline-block; }
+.tip__btn { display:inline-block; text-align:left; padding:9px 0; }
+button.tip__btn::after { content:"?"; display:inline-grid; place-items:center; width:15px; height:15px; border:1px solid; border-radius:50%; color:var(--muted); margin-left:6px; font-size:.7rem; }
+.tip__body { display:none; position:absolute; bottom:100%; left:0; z-index:3; width:min(300px,80vw); background:var(--text); color:var(--panel); padding:14px; border-radius:10px; line-height:1.6; box-shadow:0 5px 20px #0002; }
+.tip[data-open] .tip__body { display:block; }
+.footer { gap:20px; color:var(--muted); font-size:.85rem; padding:26px 0; }
+.footer p:last-child { margin-left:auto; }
+@media (max-width: 880px) {
+  body { padding:0 16px; }
+  #compare { grid-template-columns:1fr; }
+}
+@media (max-width: 640px) {
+  body { padding:0 12px; }
+  header { min-height:64px; gap:10px; }
+  h1 { font-size:1.35rem; gap:5px; }
+  h1 svg { width:26px; }
+  header span { font-size:.79rem; padding-left:10px; }
+  header nav { display:none; }
+  .theme-toggle { margin-left:auto; }
+  .heading { padding:14px; }
+  main { gap:14px; }
+  .row { padding:0 12px; }
+  .row__label { font-size:.85rem; }
+  .footer { flex-wrap:wrap; gap:8px; font-size:.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+/* 版面切換 */
+.views { display:flex; justify-content:center; padding-top:12px; }
+.views a {
+  padding:9px 18px;
+  border-bottom:2px solid var(--line);
+  color:var(--muted);
+  font:500 14px/20px "PingFang TC", sans-serif;
+  text-decoration:none;
+}
+.views a:hover { color:var(--text); }
+.views a[aria-current] {
+  background:var(--panel);
+  border-radius:8px 8px 0 0;
+  border-color:var(--right);
+  color:var(--text);
+  font-weight:700;
+}

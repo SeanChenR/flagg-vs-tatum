@@ -34,4 +34,3 @@ plan 建立、狀態改變、刪除時，都要同步更新這份 README。
 
 - 每日自動更新數據（來源是 Basketball Reference，要先評估它的使用條款和抓取頻率）
 - 在 Safari、Firefox 和真的手機上驗證頁面，並用螢幕閱讀器聽一次解釋浮層（目前只在 Chromium 驗證過）
-- 部署到 Vercel，接上 GitHub repo 讓合併後自動上線

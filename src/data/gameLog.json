@@ -1,0 +1,1496 @@
+{
+  "season": "2026-27",
+  "updatedAt": "2026-12-19",
+  "source": {
+    "name": "Basketball Reference",
+    "url": "https://www.basketball-reference.com/"
+  },
+  "players": {
+    "left": [
+      {
+        "date": "2026-10-20",
+        "opponent": "DET",
+        "away": true,
+        "teamScore": 113,
+        "opponentScore": 121,
+        "stats": {
+          "mp": "37:49",
+          "pts": 13,
+          "trb": 4,
+          "ast": 11,
+          "stl": 0,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            6,
+            23
+          ],
+          "three": [
+            0,
+            7
+          ],
+          "ft": [
+            1,
+            1
+          ],
+          "plusMinus": -5
+        }
+      },
+      {
+        "date": "2026-10-23",
+        "opponent": "NYK",
+        "away": false,
+        "teamScore": 107,
+        "opponentScore": 103,
+        "stats": {
+          "mp": "36:43",
+          "pts": 36,
+          "trb": 9,
+          "ast": 7,
+          "stl": 3,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            14,
+            26
+          ],
+          "three": [
+            3,
+            10
+          ],
+          "ft": [
+            5,
+            5
+          ],
+          "plusMinus": 1
+        }
+      },
+      {
+        "date": "2026-10-26",
+        "opponent": "CHI",
+        "away": false,
+        "teamScore": 134,
+        "opponentScore": 99,
+        "stats": {
+          "mp": "27:41",
+          "pts": 23,
+          "trb": 7,
+          "ast": 6,
+          "stl": 1,
+          "blk": 0,
+          "tov": 4,
+          "fg": [
+            7,
+            17
+          ],
+          "three": [
+            2,
+            5
+          ],
+          "ft": [
+            7,
+            8
+          ],
+          "plusMinus": 18
+        }
+      },
+      {
+        "date": "2026-10-27",
+        "opponent": "BRK",
+        "away": false,
+        "teamScore": 125,
+        "opponentScore": 124,
+        "stats": {
+          "mp": "42:20",
+          "pts": 40,
+          "trb": 5,
+          "ast": 8,
+          "stl": 0,
+          "blk": 1,
+          "tov": 0,
+          "fg": [
+            10,
+            20
+          ],
+          "three": [
+            2,
+            7
+          ],
+          "ft": [
+            18,
+            22
+          ],
+          "plusMinus": 5
+        }
+      },
+      {
+        "date": "2026-10-30",
+        "opponent": "CHI",
+        "away": false,
+        "teamScore": 125,
+        "opponentScore": 111,
+        "stats": {
+          "mp": "34:38",
+          "pts": 26,
+          "trb": 7,
+          "ast": 7,
+          "stl": 0,
+          "blk": 0,
+          "tov": 4,
+          "fg": [
+            9,
+            20
+          ],
+          "three": [
+            2,
+            7
+          ],
+          "ft": [
+            6,
+            8
+          ],
+          "plusMinus": 5
+        }
+      },
+      {
+        "date": "2026-11-01",
+        "opponent": "ORL",
+        "away": true,
+        "teamScore": 108,
+        "opponentScore": 97,
+        "stats": {
+          "mp": "34:25",
+          "pts": 32,
+          "trb": 4,
+          "ast": 7,
+          "stl": 0,
+          "blk": 2,
+          "tov": 4,
+          "fg": [
+            8,
+            19
+          ],
+          "three": [
+            1,
+            5
+          ],
+          "ft": [
+            15,
+            17
+          ],
+          "plusMinus": 7
+        }
+      },
+      {
+        "date": "2026-11-02",
+        "opponent": "HOU",
+        "away": true,
+        "teamScore": 93,
+        "opponentScore": 109,
+        "stats": {
+          "mp": "32:17",
+          "pts": 19,
+          "trb": 6,
+          "ast": 9,
+          "stl": 1,
+          "blk": 0,
+          "tov": 5,
+          "fg": [
+            5,
+            16
+          ],
+          "three": [
+            1,
+            7
+          ],
+          "ft": [
+            8,
+            8
+          ],
+          "plusMinus": 1
+        }
+      },
+      {
+        "date": "2026-11-04",
+        "opponent": "MIL",
+        "away": false,
+        "teamScore": 109,
+        "opponentScore": 102,
+        "stats": null
+      },
+      {
+        "date": "2026-11-06",
+        "opponent": "CHO",
+        "away": true,
+        "teamScore": 119,
+        "opponentScore": 80,
+        "stats": {
+          "mp": "29:02",
+          "pts": 34,
+          "trb": 8,
+          "ast": 9,
+          "stl": 1,
+          "blk": 1,
+          "tov": 4,
+          "fg": [
+            9,
+            16
+          ],
+          "three": [
+            5,
+            8
+          ],
+          "ft": [
+            11,
+            11
+          ],
+          "plusMinus": 36
+        }
+      },
+      {
+        "date": "2026-11-08",
+        "opponent": "MIL",
+        "away": true,
+        "teamScore": 117,
+        "opponentScore": 97,
+        "stats": {
+          "mp": "28:53",
+          "pts": 21,
+          "trb": 4,
+          "ast": 6,
+          "stl": 1,
+          "blk": 1,
+          "tov": 1,
+          "fg": [
+            6,
+            18
+          ],
+          "three": [
+            5,
+            11
+          ],
+          "ft": [
+            4,
+            4
+          ],
+          "plusMinus": 5
+        }
+      },
+      {
+        "date": "2026-11-10",
+        "opponent": "PHI",
+        "away": true,
+        "teamScore": 123,
+        "opponentScore": 101,
+        "stats": {
+          "mp": "32:00",
+          "pts": 21,
+          "trb": 6,
+          "ast": 4,
+          "stl": 0,
+          "blk": 2,
+          "tov": 3,
+          "fg": [
+            8,
+            17
+          ],
+          "three": [
+            3,
+            7
+          ],
+          "ft": [
+            2,
+            2
+          ],
+          "plusMinus": 6
+        }
+      },
+      {
+        "date": "2026-11-11",
+        "opponent": "TOR",
+        "away": true,
+        "teamScore": 98,
+        "opponentScore": 93,
+        "stats": {
+          "mp": "37:45",
+          "pts": 24,
+          "trb": 7,
+          "ast": 8,
+          "stl": 0,
+          "blk": 2,
+          "tov": 2,
+          "fg": [
+            6,
+            21
+          ],
+          "three": [
+            2,
+            11
+          ],
+          "ft": [
+            10,
+            12
+          ],
+          "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-11-15",
+        "opponent": "DAL",
+        "away": false,
+        "teamScore": 131,
+        "opponentScore": 94,
+        "stats": {
+          "mp": "30:08",
+          "pts": 32,
+          "trb": 6,
+          "ast": 6,
+          "stl": 0,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            11,
+            18
+          ],
+          "three": [
+            5,
+            8
+          ],
+          "ft": [
+            5,
+            6
+          ],
+          "plusMinus": 31
+        }
+      },
+      {
+        "date": "2026-11-16",
+        "opponent": "ORL",
+        "away": false,
+        "teamScore": 105,
+        "opponentScore": 115,
+        "stats": {
+          "mp": "36:03",
+          "pts": 24,
+          "trb": 12,
+          "ast": 4,
+          "stl": 2,
+          "blk": 1,
+          "tov": 5,
+          "fg": [
+            9,
+            23
+          ],
+          "three": [
+            3,
+            10
+          ],
+          "ft": [
+            3,
+            5
+          ],
+          "plusMinus": -10
+        }
+      },
+      {
+        "date": "2026-11-18",
+        "opponent": "DEN",
+        "away": true,
+        "teamScore": 101,
+        "opponentScore": 105,
+        "stats": {
+          "mp": "37:10",
+          "pts": 24,
+          "trb": 8,
+          "ast": 3,
+          "stl": 1,
+          "blk": 0,
+          "tov": 6,
+          "fg": [
+            10,
+            22
+          ],
+          "three": [
+            3,
+            8
+          ],
+          "ft": [
+            1,
+            2
+          ],
+          "plusMinus": -9
+        }
+      },
+      {
+        "date": "2026-11-21",
+        "opponent": "SAC",
+        "away": true,
+        "teamScore": 96,
+        "opponentScore": 97,
+        "stats": null
+      },
+      {
+        "date": "2026-11-22",
+        "opponent": "GSW",
+        "away": true,
+        "teamScore": 87,
+        "opponentScore": 88,
+        "stats": {
+          "mp": "38:07",
+          "pts": 27,
+          "trb": 10,
+          "ast": 6,
+          "stl": 1,
+          "blk": 0,
+          "tov": 4,
+          "fg": [
+            8,
+            20
+          ],
+          "three": [
+            4,
+            11
+          ],
+          "ft": [
+            7,
+            8
+          ],
+          "plusMinus": 11
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "opponent": "WAS",
+        "away": true,
+        "teamScore": 131,
+        "opponentScore": 116,
+        "stats": {
+          "mp": "37:08",
+          "pts": 41,
+          "trb": 6,
+          "ast": 8,
+          "stl": 1,
+          "blk": 2,
+          "tov": 3,
+          "fg": [
+            13,
+            25
+          ],
+          "three": [
+            6,
+            15
+          ],
+          "ft": [
+            9,
+            14
+          ],
+          "plusMinus": -2
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "opponent": "ATL",
+        "away": false,
+        "teamScore": 86,
+        "opponentScore": 87,
+        "stats": {
+          "mp": "37:41",
+          "pts": 20,
+          "trb": 9,
+          "ast": 5,
+          "stl": 4,
+          "blk": 0,
+          "tov": 4,
+          "fg": [
+            8,
+            22
+          ],
+          "three": [
+            1,
+            6
+          ],
+          "ft": [
+            3,
+            4
+          ],
+          "plusMinus": -2
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "opponent": "SAS",
+        "away": true,
+        "teamScore": 105,
+        "opponentScore": 126,
+        "stats": {
+          "mp": "31:21",
+          "pts": 23,
+          "trb": 7,
+          "ast": 7,
+          "stl": 0,
+          "blk": 0,
+          "tov": 5,
+          "fg": [
+            8,
+            18
+          ],
+          "three": [
+            1,
+            7
+          ],
+          "ft": [
+            6,
+            6
+          ],
+          "plusMinus": -3
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "opponent": "DAL",
+        "away": true,
+        "teamScore": 125,
+        "opponentScore": 101,
+        "stats": {
+          "mp": "33:27",
+          "pts": 22,
+          "trb": 7,
+          "ast": 10,
+          "stl": 3,
+          "blk": 0,
+          "tov": 4,
+          "fg": [
+            7,
+            19
+          ],
+          "three": [
+            2,
+            8
+          ],
+          "ft": [
+            6,
+            10
+          ],
+          "plusMinus": 27
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "opponent": "CHO",
+        "away": false,
+        "teamScore": 105,
+        "opponentScore": 99,
+        "stats": {
+          "mp": "38:18",
+          "pts": 17,
+          "trb": 11,
+          "ast": 7,
+          "stl": 0,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            5,
+            18
+          ],
+          "three": [
+            0,
+            6
+          ],
+          "ft": [
+            7,
+            7
+          ],
+          "plusMinus": 4
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "opponent": "DET",
+        "away": true,
+        "teamScore": 117,
+        "opponentScore": 103,
+        "stats": {
+          "mp": "36:35",
+          "pts": 27,
+          "trb": 6,
+          "ast": 6,
+          "stl": 0,
+          "blk": 3,
+          "tov": 3,
+          "fg": [
+            10,
+            20
+          ],
+          "three": [
+            4,
+            6
+          ],
+          "ft": [
+            3,
+            4
+          ],
+          "plusMinus": 10
+        }
+      },
+      {
+        "date": "2026-12-08",
+        "opponent": "ATL",
+        "away": true,
+        "teamScore": 111,
+        "opponentScore": 97,
+        "stats": {
+          "mp": "36:49",
+          "pts": 33,
+          "trb": 10,
+          "ast": 3,
+          "stl": 2,
+          "blk": 0,
+          "tov": 4,
+          "fg": [
+            10,
+            17
+          ],
+          "three": [
+            7,
+            11
+          ],
+          "ft": [
+            6,
+            7
+          ],
+          "plusMinus": 5
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "BRK",
+        "away": true,
+        "teamScore": 115,
+        "opponentScore": 105,
+        "stats": {
+          "mp": "37:58",
+          "pts": 36,
+          "trb": 6,
+          "ast": 11,
+          "stl": 1,
+          "blk": 0,
+          "tov": 6,
+          "fg": [
+            10,
+            24
+          ],
+          "three": [
+            5,
+            13
+          ],
+          "ft": [
+            11,
+            13
+          ],
+          "plusMinus": 11
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "opponent": "WAS",
+        "away": false,
+        "teamScore": 134,
+        "opponentScore": 103,
+        "stats": null
+      },
+      {
+        "date": "2026-12-16",
+        "opponent": "WAS",
+        "away": false,
+        "teamScore": 119,
+        "opponentScore": 114,
+        "stats": {
+          "mp": "40:04",
+          "pts": 36,
+          "trb": 7,
+          "ast": 6,
+          "stl": 2,
+          "blk": 0,
+          "tov": 6,
+          "fg": [
+            12,
+            27
+          ],
+          "three": [
+            4,
+            13
+          ],
+          "ft": [
+            8,
+            10
+          ],
+          "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "UTA",
+        "away": false,
+        "teamScore": 144,
+        "opponentScore": 129,
+        "stats": {
+          "mp": "30:22",
+          "pts": 35,
+          "trb": 6,
+          "ast": 11,
+          "stl": 2,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            11,
+            21
+          ],
+          "three": [
+            7,
+            11
+          ],
+          "ft": [
+            6,
+            6
+          ],
+          "plusMinus": 28
+        }
+      }
+    ],
+    "right": [
+      {
+        "date": "2026-10-21",
+        "opponent": "HOU",
+        "away": true,
+        "teamScore": 110,
+        "opponentScore": 128,
+        "stats": {
+          "mp": "32:56",
+          "pts": 32,
+          "trb": 5,
+          "ast": 2,
+          "stl": 3,
+          "blk": 1,
+          "tov": 4,
+          "fg": [
+            10,
+            17
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            11,
+            13
+          ],
+          "plusMinus": -6
+        }
+      },
+      {
+        "date": "2026-10-23",
+        "opponent": "IND",
+        "away": true,
+        "teamScore": 121,
+        "opponentScore": 105,
+        "stats": {
+          "mp": "17:00",
+          "pts": 14,
+          "trb": 5,
+          "ast": 6,
+          "stl": 3,
+          "blk": 1,
+          "tov": 3,
+          "fg": [
+            4,
+            6
+          ],
+          "three": [
+            2,
+            2
+          ],
+          "ft": [
+            4,
+            4
+          ],
+          "plusMinus": 34
+        }
+      },
+      {
+        "date": "2026-10-24",
+        "opponent": "SAS",
+        "away": false,
+        "teamScore": 106,
+        "opponentScore": 122,
+        "stats": null
+      },
+      {
+        "date": "2026-10-26",
+        "opponent": "MIA",
+        "away": true,
+        "teamScore": 113,
+        "opponentScore": 109,
+        "stats": {
+          "mp": "39:44",
+          "pts": 29,
+          "trb": 6,
+          "ast": 11,
+          "stl": 5,
+          "blk": 3,
+          "tov": 5,
+          "fg": [
+            12,
+            23
+          ],
+          "three": [
+            2,
+            8
+          ],
+          "ft": [
+            3,
+            3
+          ],
+          "plusMinus": 8
+        }
+      },
+      {
+        "date": "2026-10-28",
+        "opponent": "OKC",
+        "away": false,
+        "teamScore": 120,
+        "opponentScore": 96,
+        "stats": {
+          "mp": "32:56",
+          "pts": 26,
+          "trb": 5,
+          "ast": 8,
+          "stl": 0,
+          "blk": 0,
+          "tov": 0,
+          "fg": [
+            10,
+            23
+          ],
+          "three": [
+            2,
+            8
+          ],
+          "ft": [
+            4,
+            4
+          ],
+          "plusMinus": 12
+        }
+      },
+      {
+        "date": "2026-10-30",
+        "opponent": "HOU",
+        "away": false,
+        "teamScore": 116,
+        "opponentScore": 111,
+        "stats": {
+          "mp": "38:53",
+          "pts": 33,
+          "trb": 9,
+          "ast": 6,
+          "stl": 2,
+          "blk": 1,
+          "tov": 3,
+          "fg": [
+            13,
+            19
+          ],
+          "three": [
+            0,
+            4
+          ],
+          "ft": [
+            7,
+            10
+          ],
+          "plusMinus": 4
+        }
+      },
+      {
+        "date": "2026-11-02",
+        "opponent": "SAC",
+        "away": false,
+        "teamScore": 100,
+        "opponentScore": 115,
+        "stats": {
+          "mp": "39:33",
+          "pts": 17,
+          "trb": 4,
+          "ast": 6,
+          "stl": 2,
+          "blk": 0,
+          "tov": 6,
+          "fg": [
+            3,
+            19
+          ],
+          "three": [
+            0,
+            4
+          ],
+          "ft": [
+            11,
+            11
+          ],
+          "plusMinus": -10
+        }
+      },
+      {
+        "date": "2026-11-04",
+        "opponent": "SAS",
+        "away": true,
+        "teamScore": 111,
+        "opponentScore": 112,
+        "stats": {
+          "mp": "40:02",
+          "pts": 19,
+          "trb": 10,
+          "ast": 5,
+          "stl": 0,
+          "blk": 0,
+          "tov": 1,
+          "fg": [
+            7,
+            19
+          ],
+          "three": [
+            0,
+            3
+          ],
+          "ft": [
+            5,
+            7
+          ],
+          "plusMinus": 2
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "opponent": "UTA",
+        "away": false,
+        "teamScore": 112,
+        "opponentScore": 100,
+        "stats": {
+          "mp": "32:41",
+          "pts": 21,
+          "trb": 10,
+          "ast": 7,
+          "stl": 3,
+          "blk": 1,
+          "tov": 3,
+          "fg": [
+            7,
+            16
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            6,
+            6
+          ],
+          "plusMinus": 17
+        }
+      },
+      {
+        "date": "2026-11-08",
+        "opponent": "BRK",
+        "away": false,
+        "teamScore": 130,
+        "opponentScore": 93,
+        "stats": {
+          "mp": "28:25",
+          "pts": 25,
+          "trb": 5,
+          "ast": 12,
+          "stl": 1,
+          "blk": 0,
+          "tov": 3,
+          "fg": [
+            8,
+            13
+          ],
+          "three": [
+            3,
+            5
+          ],
+          "ft": [
+            6,
+            6
+          ],
+          "plusMinus": 22
+        }
+      },
+      {
+        "date": "2026-11-09",
+        "opponent": "IND",
+        "away": false,
+        "teamScore": 125,
+        "opponentScore": 122,
+        "stats": {
+          "mp": "38:52",
+          "pts": 43,
+          "trb": 10,
+          "ast": 6,
+          "stl": 3,
+          "blk": 1,
+          "tov": 5,
+          "fg": [
+            16,
+            25
+          ],
+          "three": [
+            3,
+            6
+          ],
+          "ft": [
+            8,
+            8
+          ],
+          "plusMinus": -8
+        }
+      },
+      {
+        "date": "2026-11-12",
+        "opponent": "MIN",
+        "away": true,
+        "teamScore": 94,
+        "opponentScore": 133,
+        "stats": {
+          "mp": "27:22",
+          "pts": 12,
+          "trb": 7,
+          "ast": 3,
+          "stl": 2,
+          "blk": 0,
+          "tov": 2,
+          "fg": [
+            5,
+            12
+          ],
+          "three": [
+            1,
+            2
+          ],
+          "ft": [
+            1,
+            2
+          ],
+          "plusMinus": -21
+        }
+      },
+      {
+        "date": "2026-11-14",
+        "opponent": "CLE",
+        "away": true,
+        "teamScore": 117,
+        "opponentScore": 127,
+        "stats": {
+          "mp": "38:24",
+          "pts": 18,
+          "trb": 8,
+          "ast": 5,
+          "stl": 0,
+          "blk": 1,
+          "tov": 0,
+          "fg": [
+            6,
+            19
+          ],
+          "three": [
+            0,
+            6
+          ],
+          "ft": [
+            6,
+            8
+          ],
+          "plusMinus": 0
+        }
+      },
+      {
+        "date": "2026-11-15",
+        "opponent": "BOS",
+        "away": true,
+        "teamScore": 94,
+        "opponentScore": 131,
+        "stats": {
+          "mp": "26:41",
+          "pts": 17,
+          "trb": 3,
+          "ast": 4,
+          "stl": 1,
+          "blk": 1,
+          "tov": 3,
+          "fg": [
+            5,
+            15
+          ],
+          "three": [
+            2,
+            6
+          ],
+          "ft": [
+            5,
+            5
+          ],
+          "plusMinus": -30
+        }
+      },
+      {
+        "date": "2026-11-18",
+        "opponent": "GSW",
+        "away": false,
+        "teamScore": 116,
+        "opponentScore": 94,
+        "stats": {
+          "mp": "33:59",
+          "pts": 33,
+          "trb": 5,
+          "ast": 9,
+          "stl": 4,
+          "blk": 0,
+          "tov": 5,
+          "fg": [
+            11,
+            15
+          ],
+          "three": [
+            3,
+            5
+          ],
+          "ft": [
+            8,
+            8
+          ],
+          "plusMinus": 32
+        }
+      },
+      {
+        "date": "2026-11-21",
+        "opponent": "LAC",
+        "away": false,
+        "teamScore": 110,
+        "opponentScore": 100,
+        "stats": {
+          "mp": "36:09",
+          "pts": 22,
+          "trb": 6,
+          "ast": 8,
+          "stl": 0,
+          "blk": 1,
+          "tov": 3,
+          "fg": [
+            6,
+            16
+          ],
+          "three": [
+            3,
+            6
+          ],
+          "ft": [
+            7,
+            13
+          ],
+          "plusMinus": 6
+        }
+      },
+      {
+        "date": "2026-11-22",
+        "opponent": "UTA",
+        "away": true,
+        "teamScore": 116,
+        "opponentScore": 114,
+        "stats": {
+          "mp": "30:59",
+          "pts": 28,
+          "trb": 3,
+          "ast": 4,
+          "stl": 1,
+          "blk": 0,
+          "tov": 5,
+          "fg": [
+            8,
+            17
+          ],
+          "three": [
+            3,
+            7
+          ],
+          "ft": [
+            9,
+            10
+          ],
+          "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "opponent": "DEN",
+        "away": true,
+        "teamScore": 120,
+        "opponentScore": 101,
+        "stats": {
+          "mp": "31:27",
+          "pts": 24,
+          "trb": 6,
+          "ast": 12,
+          "stl": 0,
+          "blk": 0,
+          "tov": 1,
+          "fg": [
+            8,
+            17
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            7,
+            9
+          ],
+          "plusMinus": 5
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "opponent": "PHO",
+        "away": true,
+        "teamScore": 113,
+        "opponentScore": 109,
+        "stats": {
+          "mp": "41:58",
+          "pts": 34,
+          "trb": 7,
+          "ast": 8,
+          "stl": 5,
+          "blk": 4,
+          "tov": 2,
+          "fg": [
+            13,
+            27
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            7,
+            8
+          ],
+          "plusMinus": 10
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "opponent": "BOS",
+        "away": false,
+        "teamScore": 101,
+        "opponentScore": 125,
+        "stats": {
+          "mp": "31:10",
+          "pts": 17,
+          "trb": 7,
+          "ast": 5,
+          "stl": 4,
+          "blk": 2,
+          "tov": 4,
+          "fg": [
+            5,
+            13
+          ],
+          "three": [
+            2,
+            6
+          ],
+          "ft": [
+            5,
+            5
+          ],
+          "plusMinus": -31
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "opponent": "ORL",
+        "away": false,
+        "teamScore": 96,
+        "opponentScore": 104,
+        "stats": {
+          "mp": "39:57",
+          "pts": 28,
+          "trb": 8,
+          "ast": 10,
+          "stl": 5,
+          "blk": 2,
+          "tov": 3,
+          "fg": [
+            10,
+            24
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            7,
+            8
+          ],
+          "plusMinus": -3
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "opponent": "SAS",
+        "away": false,
+        "teamScore": 122,
+        "opponentScore": 129,
+        "stats": {
+          "mp": "41:28",
+          "pts": 38,
+          "trb": 7,
+          "ast": 8,
+          "stl": 0,
+          "blk": 1,
+          "tov": 4,
+          "fg": [
+            13,
+            25
+          ],
+          "three": [
+            2,
+            7
+          ],
+          "ft": [
+            10,
+            10
+          ],
+          "plusMinus": 3
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "opponent": "POR",
+        "away": false,
+        "teamScore": 129,
+        "opponentScore": 95,
+        "stats": {
+          "mp": "37:03",
+          "pts": 25,
+          "trb": 8,
+          "ast": 10,
+          "stl": 3,
+          "blk": 0,
+          "tov": 5,
+          "fg": [
+            8,
+            15
+          ],
+          "three": [
+            0,
+            3
+          ],
+          "ft": [
+            9,
+            10
+          ],
+          "plusMinus": 29
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "opponent": "MIL",
+        "away": false,
+        "teamScore": 119,
+        "opponentScore": 104,
+        "stats": {
+          "mp": "38:14",
+          "pts": 35,
+          "trb": 7,
+          "ast": 11,
+          "stl": 2,
+          "blk": 1,
+          "tov": 4,
+          "fg": [
+            12,
+            23
+          ],
+          "three": [
+            2,
+            9
+          ],
+          "ft": [
+            9,
+            9
+          ],
+          "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "opponent": "BRK",
+        "away": true,
+        "teamScore": 124,
+        "opponentScore": 118,
+        "stats": {
+          "mp": "41:07",
+          "pts": 35,
+          "trb": 7,
+          "ast": 13,
+          "stl": 4,
+          "blk": 1,
+          "tov": 3,
+          "fg": [
+            8,
+            16
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            18,
+            20
+          ],
+          "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "opponent": "PHI",
+        "away": true,
+        "teamScore": 108,
+        "opponentScore": 111,
+        "stats": {
+          "mp": "39:18",
+          "pts": 19,
+          "trb": 13,
+          "ast": 13,
+          "stl": 1,
+          "blk": 2,
+          "tov": 10,
+          "fg": [
+            7,
+            20
+          ],
+          "three": [
+            1,
+            4
+          ],
+          "ft": [
+            4,
+            4
+          ],
+          "plusMinus": -13
+        }
+      }
+    ]
+  }
+}

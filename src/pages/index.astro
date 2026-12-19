@@ -1,16 +1,17 @@
 ---
-// 單頁：頁首、傳統數據區、進階數據區、頁尾
+// 版面：頁首、傳統數據區、進階數據區、頁尾
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/barlow/500.css";
-import "../styles/global.css";
+import "../components/classic/global.css";
 import pkg from "../../package.json";
 import statsFile from "../data/stats.json";
 import { STAT_DEFS } from "../data/statDefs";
 import type { StatsFile } from "../data/types";
 import { compareStat } from "../lib/compare.logic";
-import PlayerHero from "../components/PlayerHero.astro";
-import StatSection from "../components/StatSection.astro";
+import PlayerHero from "../components/classic/PlayerHero.astro";
+import StatSection from "../components/classic/StatSection.astro";
+import ThemeInit from "../components/ThemeInit.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
@@ -26,16 +27,13 @@ const score = { left: leads.filter((l) => l === "left").length, right: leads.fil
     <title>Flagg vs Tatum — {data.season} 數據比較</title>
     <meta name="description" content={`${right.name} 與 ${left.name} 的 ${data.season} 賽季數據比較`} />
     <meta name="color-scheme" content="light dark" />
-    <!-- 在繪製前決定主題，避免先閃一下錯的顏色 -->
-    <script is:inline>
-      (function () {
-        var t = localStorage.getItem("theme");
-        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
-      })();
-    </script>
+    <ThemeInit />
   </head>
   <body>
+    <nav class="views" aria-label="比較版面">
+      <a href="/" aria-current="page">長條比較</a>
+      <a href="/dashboard">儀表板</a>
+    </nav>
     <ThemeToggle />
     <PlayerHero left={left} right={right} score={score} season={data.season} />
     <main class="main">

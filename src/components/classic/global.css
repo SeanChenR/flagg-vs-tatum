@@ -1,4 +1,4 @@
-/* 全站樣式：主題變數、頁首對決視覺、數據列與長條、浮層、頁尾 */
+/* 長條比較版樣式：主題變數、頁首對決視覺、數據列與長條、浮層、頁尾 */
 
 :root {
   --font-display: "Barlow Condensed", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -378,4 +378,22 @@ button.tip__btn:focus-visible { outline: 2px solid var(--right); outline-offset:
 @media (prefers-reduced-motion: reduce) {
   .side__bar { animation: none; }
   .tip__body, body { transition: none; }
+}
+
+/* 版面切換 */
+.views { display:flex; justify-content:center; padding-top:12px; }
+.views a {
+  padding:9px 18px;
+  border-bottom:2px solid var(--line, currentColor);
+  color:var(--muted);
+  font:500 14px/20px "PingFang TC", sans-serif;
+  text-decoration:none;
+}
+.views a:hover { color:var(--text); }
+.views a[aria-current] {
+  background:var(--surface);
+  border-radius:8px 8px 0 0;
+  border-color:var(--right);
+  color:var(--text);
+  font-weight:700;
 }
