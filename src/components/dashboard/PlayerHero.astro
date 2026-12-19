@@ -1,8 +1,8 @@
 ---
 // 球員摘要與走勢圖共用相同的出賽順序與隊色。
-import type { StatsFile, GameLogFile } from "../data/types";
-import { record } from "../lib/gameLog.logic";
-import { formatStat } from "../lib/format";
+import type { StatsFile, GameLogFile } from "../../data/types";
+import { record } from "../../lib/gameLog.logic";
+import { formatStat } from "../../lib/format";
 interface Props {
   players: StatsFile["players"];
   logs: GameLogFile["players"];
