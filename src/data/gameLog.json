@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -1411,7 +1411,7 @@
         "teamScore": 119,
         "opponentScore": 104,
         "stats": {
-          "mp": "38:14",
+          "mp": "38:13",
           "pts": 35,
           "trb": 7,
           "ast": 11,
@@ -1489,6 +1489,35 @@
             4
           ],
           "plusMinus": -13
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "opponent": "CHI",
+        "away": false,
+        "teamScore": 128,
+        "opponentScore": 107,
+        "stats": {
+          "mp": "33:27",
+          "pts": 48,
+          "trb": 7,
+          "ast": 8,
+          "stl": 3,
+          "blk": 2,
+          "tov": 4,
+          "fg": [
+            18,
+            24
+          ],
+          "three": [
+            2,
+            5
+          ],
+          "ft": [
+            10,
+            12
+          ],
+          "plusMinus": 31
         }
       }
     ]
