@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -754,6 +754,35 @@
             6
           ],
           "plusMinus": 28
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "opponent": "DET",
+        "away": false,
+        "teamScore": 118,
+        "opponentScore": 115,
+        "stats": {
+          "mp": "35:56",
+          "pts": 35,
+          "trb": 9,
+          "ast": 4,
+          "stl": 1,
+          "blk": 1,
+          "tov": 4,
+          "fg": [
+            11,
+            26
+          ],
+          "three": [
+            4,
+            10
+          ],
+          "ft": [
+            9,
+            11
+          ],
+          "plusMinus": -7
         }
       }
     ],
