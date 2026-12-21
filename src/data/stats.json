@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -13,29 +13,29 @@
       "photoUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png",
       "teamLogoUrl": "https://cdn.nba.com/logos/nba/1610612738/global/L/logo.svg",
       "stats": {
-        "g": 25,
+        "g": 26,
         "mp": 35,
-        "pts": 27.4,
-        "trb": 7.1,
-        "ast": 7,
+        "pts": 27.7,
+        "trb": 7.2,
+        "ast": 6.9,
         "stl": 1,
         "blk": 0.6,
         "tov": 3.5,
-        "fgPct": 0.434,
-        "threePct": 0.358,
-        "ftPct": 0.84,
-        "efgPct": 0.511,
+        "fgPct": 0.433,
+        "threePct": 0.36,
+        "ftPct": 0.839,
+        "efgPct": 0.51,
         "per": 23,
         "tsPct": 0.576,
-        "usgPct": 33.3,
-        "astPct": 34.1,
-        "trbPct": 11.3,
-        "ws": 3.7,
-        "ws48": 0.202,
-        "obpm": 6,
-        "dbpm": 1.1,
+        "usgPct": 33.6,
+        "astPct": 33.6,
+        "trbPct": 11.4,
+        "ws": 3.8,
+        "ws48": 0.2,
+        "obpm": 6.1,
+        "dbpm": 1,
         "bpm": 7.1,
-        "vorp": 2
+        "vorp": 2.1
       }
     },
     "right": {
