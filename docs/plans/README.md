@@ -29,9 +29,10 @@ plan 建立、狀態改變、刪除時，都要同步更新這份 README。
 
 | 編號 | 標題 | 狀態 |
 |---|---|---|
-| [P003](P003-mvp-ladder.md) | 每週 MVP Ladder | 已確認（2026-12-24） |
 
 ## 待辦
 
 - 每日自動更新數據（來源是 Basketball Reference，要先評估它的使用條款和抓取頻率）
 - 在 Safari、Firefox 和真的手機上驗證頁面，並用螢幕閱讀器聽一次解釋浮層（目前只在 Chromium 驗證過）
+- MVP 榜可以切換看歷史某一期的完整榜單（目前只顯示最新一期）
+- 上游修好後移除 `package.json` 裡 `css-what`、`domutils` 的跨大版本 override
