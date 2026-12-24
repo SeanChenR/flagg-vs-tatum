@@ -16,6 +16,7 @@ export async function updateMvp(
   updatedAt: string,
   fetchHtml: (url: string) => Promise<string>,
   writeFile: (data: MvpFile) => Promise<void>,
+  warn: (message: string) => void = console.warn,
 ): Promise<void> {
   const index = await fetchHtml(current.source.url);
   const issues = parseMvpIndex(index, current.season);
@@ -25,7 +26,10 @@ export async function updateMvp(
     if (editions.some(entry => entry.date === issue.date)) continue;
     const { rankings, lastWeek } = parseMvpArticle(articleText(await fetchHtml(issue.url)));
     const previous = editions.findLast(entry => entry.date < issue.date);
-    if (previous) verifyLastWeek(lastWeek, previous.rankings);
+    if (previous) {
+      const warning = verifyLastWeek(lastWeek, previous.rankings);
+      if (warning) warn(`${issue.date} ${warning}`);
+    }
     editions.push({ ...issue, rankings });
     editions.sort((a, b) => a.date.localeCompare(b.date));
   }
