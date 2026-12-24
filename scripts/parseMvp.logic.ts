@@ -4,7 +4,16 @@ import type { Issue, Ranking } from "../src/data/mvp";
 type LastWeek = Map<string, number | null>;
 
 export function parseMvpIndex(html: string, season: string): Issue[] {
-  throw new Error("not implemented");
+  const start = Number(season.slice(0, 4));
+  const issues = new Map<string, Issue>();
+  const links = /href=["'](?:https:\/\/www\.nba\.com)?(\/news\/kia-mvp-ladder-([a-z]{3})-(\d{1,2})-(\d{4}))\/?["']/g;
+  for (const [, path, month, day, year] of html.matchAll(links)) {
+    const date = new Date(day + " " + month + " " + year + " UTC").toISOString().slice(0, 10);
+    if (date >= start + "-10-01" && date < (start + 1) + "-05-01") {
+      issues.set(date, { date, url: "https://www.nba.com" + path });
+    }
+  }
+  return [...issues.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function parseMvpArticle(text: string): { rankings: Ranking[]; lastWeek: LastWeek } {
