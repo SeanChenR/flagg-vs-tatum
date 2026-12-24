@@ -3,12 +3,19 @@ import type { Issue, Ranking } from "../src/data/mvp";
 
 type LastWeek = Map<string, number | null>;
 
+const months = [
+  "january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december",
+];
+
 export function parseMvpIndex(html: string, season: string): Issue[] {
   const start = Number(season.slice(0, 4));
   const issues = new Map<string, Issue>();
-  const links = /href=["'](?:https:\/\/www\.nba\.com)?(\/news\/kia-mvp-ladder-([a-z]{3})-(\d{1,2})-(\d{4}))\/?["']/g;
+  const links = /href=["'](?:https:\/\/www\.nba\.com)?(\/news\/kia-mvp-ladder-([^\s/"'?#-]+)-(\d{1,2})-(\d{4}))\/?["']/g;
   for (const [, path, month, day, year] of html.matchAll(links)) {
-    const date = new Date(day + " " + month + " " + year + " UTC").toISOString().slice(0, 10);
+    const index = months.findIndex(name => month === name || month === name.slice(0, 3));
+    if (index < 0) throw new Error(`Unknown month in ${path}`);
+    const date = new Date(Date.UTC(Number(year), index, Number(day))).toISOString().slice(0, 10);
     if (date >= start + "-10-01" && date < (start + 1) + "-05-01") {
       issues.set(date, { date, url: "https://www.nba.com" + path });
     }
