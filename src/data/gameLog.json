@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-24",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -784,6 +784,35 @@
           ],
           "plusMinus": -7
         }
+      },
+      {
+        "date": "2026-12-23",
+        "opponent": "POR",
+        "away": false,
+        "teamScore": 107,
+        "opponentScore": 104,
+        "stats": {
+          "mp": "41:09",
+          "pts": 26,
+          "trb": 6,
+          "ast": 4,
+          "stl": 1,
+          "blk": 1,
+          "tov": 7,
+          "fg": [
+            9,
+            27
+          ],
+          "three": [
+            2,
+            10
+          ],
+          "ft": [
+            6,
+            9
+          ],
+          "plusMinus": -2
+        }
       }
     ],
     "right": [
@@ -1547,6 +1576,64 @@
             12
           ],
           "plusMinus": 31
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "opponent": "GSW",
+        "away": true,
+        "teamScore": 128,
+        "opponentScore": 118,
+        "stats": {
+          "mp": "37:11",
+          "pts": 29,
+          "trb": 8,
+          "ast": 7,
+          "stl": 1,
+          "blk": 2,
+          "tov": 4,
+          "fg": [
+            9,
+            17
+          ],
+          "three": [
+            3,
+            7
+          ],
+          "ft": [
+            8,
+            9
+          ],
+          "plusMinus": 9
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "opponent": "SAC",
+        "away": true,
+        "teamScore": 117,
+        "opponentScore": 111,
+        "stats": {
+          "mp": "38:02",
+          "pts": 39,
+          "trb": 7,
+          "ast": 15,
+          "stl": 1,
+          "blk": 1,
+          "tov": 5,
+          "fg": [
+            9,
+            18
+          ],
+          "three": [
+            2,
+            6
+          ],
+          "ft": [
+            19,
+            23
+          ],
+          "plusMinus": 12
         }
       }
     ]
