@@ -1,0 +1,18 @@
+---
+// 同時提供灰階可辨的符號與完整報讀文字。
+import type { RankChange } from "../../lib/mvp.logic";
+interface Props { change: RankChange }
+const { change } = Astro.props;
+const labels = { up: "上升", down: "下滑", same: "持平", new: "新上榜", first: "首期" };
+const marks = { up: "↑", down: "↓", same: "＝", new: "★", first: "" };
+---
+<span class="change">
+  <span aria-hidden="true">{marks[change.kind]}</span>
+  {"places" in change
+    ? <><span class="sr">{labels[change.kind]}</span> {change.places}<span class="sr">名</span></>
+    : labels[change.kind]}
+</span>
+<style>
+  .change { font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+</style>

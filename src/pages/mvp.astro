@@ -1,0 +1,92 @@
+---
+// 以本季各期實際名次呈現兩人近況、走勢及最新榜單。
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/800.css";
+import "@fontsource/barlow/500.css";
+import "../components/dashboard/global.css";
+import "../components/mvp/stage.css";
+import pkg from "../../package.json";
+import data from "../data/mvp.json";
+import { players } from "../data/stats.json";
+import { rankChange, rankHistory, rankSummary } from "../lib/mvp.logic";
+import ThemeInit from "../components/ThemeInit.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Change from "../components/mvp/Change.astro";
+import Trophy from "../components/mvp/Trophy.astro";
+import Trend from "../components/mvp/Trend.astro";
+
+const { editions, season, source } = data;
+const latest = editions.at(-1)!;
+const previous = editions.at(-2);
+const stars = (["left", "right"] as const).map(side => {
+  const { name, photoUrl } = players[side];
+  const ranks = rankHistory(editions, name);
+  const entry = latest.rankings.find(row => row.name === name);
+  return { side, name, photoUrl, entry, ranks, ...rankSummary(ranks) };
+});
+---
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Flagg vs Tatum — {season} MVP 榜</title>
+    <ThemeInit />
+  </head>
+  <body>
+    <nav class="views" aria-label="比較版面">
+      <a href="/">長條比較</a>
+      <a href="/dashboard">儀表板</a>
+      <a href="/mvp" aria-current="page">MVP 榜</a>
+    </nav>
+    <header>
+      <h1>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" /><path d="M2 16h28M16 2v28M6 6q12 10 0 20M26 6q-12 10 0 20" />
+        </svg>
+        COURTSIDE
+      </h1>
+      <span>{season} NBA 例行賽</span>
+      <nav><a href="#trend">排名走勢</a><a href="#ladder">本週榜單</a></nav>
+      <ThemeToggle />
+    </header>
+    <main>
+      <section class="stage">
+        <h2><span>KIA MVP LADDER</span>本週 MVP 排名</h2>
+        <div class="duo">
+          <Trophy />
+          {stars.map(({ side, name, photoUrl, entry, best, appearances }, i) => (
+            <article class={side}>
+              <img src={photoUrl} alt="" width="1040" height="760" />
+              <h3>{name}</h3>
+              <div class="place">
+                {entry ? <>
+                  {entry.rank < (stars[1-i].entry?.rank ?? Infinity) && <small>排名較前</small>}
+                  <strong><span>No.</span> {entry.rank}</strong>
+                  <Change change={rankChange(entry, previous)} />
+                </> : "未上榜"}
+              </div>
+              <p><span>賽季最高 <b>{best ? `第 ${best} 名` : "—"}</b></span><span>上榜 <b>{appearances} 期</b></span></p>
+            </article>
+          ))}
+        </div>
+        <p class="credit">{source.name} · {source.author} <a href={latest.url}>{latest.date} 原文 ↗</a></p>
+      </section>
+      <Trend stars={stars} editions={editions} />
+      <section id="ladder">
+        <h2>本週榜單 <em>{latest.date}</em></h2>
+        <ol>
+          {latest.rankings.map(entry => (
+            <li class={stars.find(star => star.name === entry.name)?.side} style={`--step:${entry.rank - 1}`}>
+              <strong>{entry.rank}</strong>
+              <div><b>{entry.name}</b><span>{entry.team}</span></div>
+              <Change change={rankChange(entry, previous)} />
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+    <SiteFooter updatedAt={data.updatedAt} source={source} version={pkg.version} />
+  </body>
+</html>
