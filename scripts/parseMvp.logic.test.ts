@@ -33,3 +33,7 @@ test("解析前十名與末五名並保留姓名原文", () => {
 test("少一名時拒絕整期", () => {
   expect(() => parseMvpArticle(article.replace("7. A Seven, Team D", ""))).toThrow();
 });
+
+test("名次重複時拒絕整期", () => {
+  expect(() => parseMvpArticle(article.replace("14. Player", "13. Player"))).toThrow();
+});
