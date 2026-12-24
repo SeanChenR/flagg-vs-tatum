@@ -21,6 +21,7 @@ export function parseMvpArticle(text: string): { rankings: Ranking[]; lastWeek: 
     }
   }
   if (rankings.length !== 15) throw new Error(`Expected 15 rankings, got ${rankings.length}`);
+  if (rankings.some((entry, i) => entry.rank !== i + 1)) throw new Error("Invalid rank sequence");
   return { rankings, lastWeek };
 }
 
