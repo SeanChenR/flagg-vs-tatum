@@ -1,0 +1,578 @@
+{
+  "season": "2026-27",
+  "source": {
+    "name": "NBA.com · Kia MVP Ladder",
+    "url": "https://www.nba.com/news/category/kia-race-to-the-mvp-ladder",
+    "author": "Shaun Powell"
+  },
+  "editions": [
+    {
+      "date": "2026-11-06",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-nov-6-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 2,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 3,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 4,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 5,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 6,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 7,
+          "name": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "rank": 8,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 9,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 10,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 11,
+          "name": "Ty Jerome",
+          "team": "Memphis Grizzlies"
+        },
+        {
+          "rank": 12,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 13,
+          "name": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "rank": 14,
+          "name": "Scottie Barnes",
+          "team": "Toronto Raptors"
+        },
+        {
+          "rank": 15,
+          "name": "Jalen Brunson",
+          "team": "New York Knicks"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-nov-13-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 2,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 3,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 4,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 5,
+          "name": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "rank": 6,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 7,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 8,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 9,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 10,
+          "name": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "rank": 11,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 12,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 13,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 14,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 15,
+          "name": "Ty Jerome",
+          "team": "Memphis Grizzlies"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-nov-20-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 2,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 3,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 4,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 5,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 6,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 7,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 8,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 9,
+          "name": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "rank": 10,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 11,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 12,
+          "name": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "rank": 13,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 14,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 15,
+          "name": "Jalen Brunson",
+          "team": "New York Knicks"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-nov-27-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 2,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 3,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 4,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 5,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 6,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 7,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 8,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 9,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 10,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 11,
+          "name": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "rank": 12,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 13,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 14,
+          "name": "Jalen Brunson",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 15,
+          "name": "Anthony Davis",
+          "team": "Washington Wizards"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-dec-4-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 2,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 3,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 4,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 5,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 6,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 7,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 8,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 9,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 10,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 11,
+          "name": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "rank": 12,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 13,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 14,
+          "name": "Scottie Barnes",
+          "team": "Toronto Raptors"
+        },
+        {
+          "rank": 15,
+          "name": "Franz Wagner",
+          "team": "Orlando Magic"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-dec-11-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 2,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 3,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 4,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 5,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 6,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 7,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 8,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 9,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 10,
+          "name": "Scottie Barnes",
+          "team": "Toronto Raptors"
+        },
+        {
+          "rank": 11,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 12,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 13,
+          "name": "Anthony Davis",
+          "team": "Washington Wizards"
+        },
+        {
+          "rank": 14,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 15,
+          "name": "Franz Wagner",
+          "team": "Orlando Magic"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-dec-18-2026",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 2,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 3,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 4,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 5,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 6,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 7,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 8,
+          "name": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "rank": 9,
+          "name": "Scottie Barnes",
+          "team": "Toronto Raptors"
+        },
+        {
+          "rank": 10,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 11,
+          "name": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "rank": 12,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 13,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 14,
+          "name": "Anthony Davis",
+          "team": "Washington Wizards"
+        },
+        {
+          "rank": 15,
+          "name": "Franz Wagner",
+          "team": "Orlando Magic"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-24"
+}
