@@ -8,3 +8,7 @@ const prior = { date: "2026-11-06", url: "https://example.org", rankings: [{ ...
 test("上升兩名", () => {
   expect(rankChange(player, prior)).toEqual({ kind: "up", places: 2 });
 });
+
+test("下滑三名", () => {
+  expect(rankChange({ ...player, rank: 9 }, prior)).toEqual({ kind: "down", places: 3 });
+});
