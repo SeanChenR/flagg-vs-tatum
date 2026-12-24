@@ -10,6 +10,7 @@
 |---|---|
 | 安裝依賴 | `bun install` |
 | 手動更新賽季平均和逐場紀錄（會連線 Basketball Reference） | `bun run update` |
+| 更新本季尚未收錄的 MVP 榜（連線 NBA.com） | `bun run update:mvp` |
 | 本機啟動（<http://localhost:4321>） | `bun run dev` |
 | typecheck | `bun run typecheck` |
 | 測試 | `bun test` |
