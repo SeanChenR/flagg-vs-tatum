@@ -73,40 +73,19 @@
   .credit a { display:block; margin:4px 0 0; }
 }
 
-/* 前三名共用一排，後續每列跨滿榜單寬度。 */
-#ladder ol {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:16px;
-  margin:0; padding:0;
-}
+#ladder ol { margin:0; padding:0; }
 #ladder li {
-  display:grid; align-items:center; background:var(--panel);
-  overflow-wrap:anywhere;
-}
-#ladder li:nth-child(n+4) {
-  grid-column:1/-1; grid-template-columns:9% 44% 1fr 6rem;
+  display:grid; grid-template-columns:9% 44% 1fr 6rem; align-items:center;
+  background:var(--panel); overflow-wrap:anywhere;
   min-height:64px; padding:10px 24px 10px 0; border-bottom:1px solid var(--line);
 }
 #ladder strong {
-  color:var(--medal,var(--muted)); font:600 1.4rem var(--display); text-align:center;
+  color:var(--muted); font:600 1.4rem var(--display); text-align:center;
 }
 #ladder b { display:flex; align-items:center; gap:8px; font:600 1.3rem/1.2 var(--display); }
 #ladder .team-name { color:var(--muted); }
 #ladder .change { text-align:right; }
 #ladder .steady .change { color:var(--muted); font-weight:500; }
-#ladder li:nth-child(-n+3) {
-  justify-items:center; text-align:center; gap:6px; padding:18px 8px;
-  border-top:3px solid var(--medal); border-radius:12px; margin:24px 0;
-  background:linear-gradient(color-mix(in srgb,var(--medal) 10%,transparent),transparent),var(--panel);
-}
-#ladder li:first-child { --medal:var(--gold); margin-top:0; }
-#ladder li:nth-child(2) { --medal:#606c80; order:-1; }
-#ladder li:nth-child(3) { --medal:#965130; }
-[data-theme=dark] #ladder li:nth-child(2) { --medal:#cfdaee; }
-[data-theme=dark] #ladder li:nth-child(3) { --medal:#ffaf85; }
-#ladder li:nth-child(-n+3) strong { font:800 3rem/1 var(--display); }
-#ladder li:first-child strong { font-size:4rem; }
-#ladder li:nth-child(-n+3) b { font-size:1.55rem; font-weight:800; }
-#ladder li:nth-child(-n+3) .change { margin-top:8px; }
 #ladder li:is(.left,.right) {
   background:linear-gradient(var(--team),var(--team)) left / 4px 100% no-repeat,
     color-mix(in srgb,var(--team) 9%,var(--panel));
@@ -116,10 +95,7 @@
   border-radius:50%; object-fit:cover; background:color-mix(in srgb,var(--team) 18%,var(--panel));
 }
 @media(max-width:760px) {
-  #ladder ol { column-gap:6px; }
-  #ladder li:nth-child(-n+3) { padding:14px 2px; margin-bottom:16px; }
-  #ladder li:nth-child(-n+3) b { font-size:1rem; flex-direction:column; }
-  #ladder li:nth-child(n+4) {
+  #ladder li {
     grid-template-columns:10% 39% 1fr 3.9rem; padding-right:6px; column-gap:4px;
   }
   #ladder strong { font-size:1.1rem; }
