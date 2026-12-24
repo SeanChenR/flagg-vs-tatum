@@ -8,7 +8,19 @@ export function parseMvpIndex(html: string, season: string): Issue[] {
 }
 
 export function parseMvpArticle(text: string): { rankings: Ranking[]; lastWeek: LastWeek } {
-  throw new Error("not implemented");
+  const rankings: Ranking[] = [];
+  const lastWeek: LastWeek = new Map();
+  for (const line of text.split(/[\n;]+/)) {
+    const entry = line.trim().match(/^(\d+)\.\s+([^,]+),\s*(.+?)\.?$/);
+    if (entry) {
+      rankings.push({ rank: Number(entry[1]), name: entry[2].trim(), team: entry[3] });
+    }
+    const prior = line.match(/Last week:\s*(?:No\.\s*)?(\d+|Not ranked)/i);
+    if (prior) {
+      lastWeek.set(rankings.at(-1)!.name, /^\d/.test(prior[1]) ? Number(prior[1]) : null);
+    }
+  }
+  return { rankings, lastWeek };
 }
 
 export function verifyLastWeek(lastWeek: LastWeek, previous: Ranking[]): void {
