@@ -6,7 +6,8 @@ export type RankChange =
   | { kind: "same" | "new" | "first" };
 
 export function rankChange(entry: Ranking, previous: Edition | undefined): RankChange {
-  const last = previous?.rankings.find(row => row.name === entry.name);
+  if (!previous) return { kind: "first" };
+  const last = previous.rankings.find(row => row.name === entry.name);
   if (!last) return { kind: "new" };
   const diff = last.rank - entry.rank;
   if (!diff) return { kind: "same" };
