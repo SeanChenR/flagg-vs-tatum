@@ -16,3 +16,7 @@ test("下滑三名", () => {
 test("連兩期同名次為持平", () => {
   expect(rankChange({ ...player, rank: 6 }, prior)).toEqual({ kind: "same" });
 });
+
+test("前一期榜上無名時為新上榜", () => {
+  expect(rankChange({ ...player, name: "Cooper Flagg" }, prior)).toEqual({ kind: "new" });
+});
