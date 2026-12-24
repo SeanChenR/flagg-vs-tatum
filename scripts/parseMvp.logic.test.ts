@@ -50,3 +50,11 @@ test("彙整頁只收本季例行賽，跨年排序且同一期只抓一次", ()
     { date: "2027-01-08", url: "https://www.nba.com/news/kia-mvp-ladder-jan-8-2027" },
   ]);
 });
+
+test("核對上週名次，Not ranked 也必須符合上期榜單", () => {
+  const { rankings, lastWeek } = parseMvpArticle(article);
+  const prior = [{ ...rankings[0], rank: 2 }];
+  expect(() => verifyLastWeek(lastWeek, prior)).not.toThrow();
+  expect(() => verifyLastWeek(lastWeek, rankings)).toThrow("Luka Dončić");
+  expect(() => verifyLastWeek(lastWeek, [...prior, { ...rankings[1], rank: 11 }])).toThrow("Nikola Jokić");
+});
