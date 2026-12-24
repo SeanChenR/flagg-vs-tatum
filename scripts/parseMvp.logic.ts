@@ -20,6 +20,7 @@ export function parseMvpArticle(text: string): { rankings: Ranking[]; lastWeek: 
       lastWeek.set(rankings.at(-1)!.name, /^\d/.test(prior[1]) ? Number(prior[1]) : null);
     }
   }
+  if (rankings.length !== 15) throw new Error(`Expected 15 rankings, got ${rankings.length}`);
   return { rankings, lastWeek };
 }
 
