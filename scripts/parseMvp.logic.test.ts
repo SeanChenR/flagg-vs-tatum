@@ -63,3 +63,18 @@ test("同一期兩筆不一致時報錯", () => {
   const { rankings, lastWeek } = parseMvpArticle(article);
   expect(() => verifyLastWeek(lastWeek, rankings)).toThrow("Nikola Jokić");
 });
+
+test("收錄全名月份並保留原網址，排除季前及總冠軍賽", () => {
+  const html = `<a href="/news/kia-mvp-ladder-november-6-2026">November</a>
+    <a href="/news/kia-mvp-ladder-watchlist-october-16-2026">Watchlist</a>
+    <a href="/news/finals-mvp-ladder-june-10-2026">Finals</a>`;
+  expect(parseMvpIndex(html, "2026-27")).toEqual([
+    { date: "2026-11-06", url: "https://www.nba.com/news/kia-mvp-ladder-november-6-2026" },
+  ]);
+});
+
+test("即使已有正常期別，月份拼錯也要報錯", () => {
+  const html = `<a href="/news/kia-mvp-ladder-nov-6-2026">November</a>
+    <a href="/news/kia-mvp-ladder-novembrr-13-2026">Typo</a>`;
+  expect(() => parseMvpIndex(html, "2026-27")).toThrow("novembrr");
+});
