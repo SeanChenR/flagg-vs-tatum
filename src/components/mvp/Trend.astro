@@ -1,0 +1,74 @@
+---
+// 圖與表格共用期距，名次中斷時不跨期連線。
+import type { Edition } from "../../data/mvp";
+interface Props {
+  editions: Edition[];
+  stars: { side: string; name: string; ranks: (number | null)[] }[];
+}
+const { editions, stars } = Astro.props;
+const x = (i: number) => `${(i + 0.5) / editions.length * 100}%`;
+const y = (rank: number) => 18 + (rank - 1) * 15;
+const ticks = [1, 5, 10, 15];
+---
+<section id="trend" class="panel">
+  <div class="heading"><h2>排名走勢</h2></div>
+  <div class="scroll" role="region" aria-label="每週排名，可左右捲動" tabindex="0">
+    <div class="plot" style={`--weeks:${editions.length}`}>
+      <svg width="100%" height="248" aria-hidden="true">
+        {ticks.map(rank => <>
+          <line x1="0" x2="100%" y1={y(rank)} y2={y(rank)} stroke="var(--line)" />
+          <text x="-18" y={y(rank)+5} text-anchor="end">{rank}</text>
+        </>)}
+        {stars.map(({ side, name, ranks }, n) => (
+          <g class={side}>
+            {ranks.map((rank,i) => {
+              if (!rank) return null;
+              const prior = ranks[i-1];
+              const other = stars[1-n].ranks[i];
+              const offset = other && Math.abs(rank-other) === 1 ? (rank-other)*5 : 0;
+              return <>
+                {prior && <line x1={x(i-1)} y1={y(prior)} x2={x(i)} y2={y(rank)}
+                  stroke="var(--team)" stroke-width="3" stroke-dasharray={n ? "7 4" : "none"} />}
+                {n ? <rect x={x(i)} y={y(rank)} width="9" height="9" style="transform-box:fill-box;transform-origin:center;transform:translate(-50%,-50%) rotate(45deg)" />
+                  : <circle cx={x(i)} cy={y(rank)} r="5" />}
+                {i === ranks.findLastIndex(value => value !== null) &&
+                  <text x={x(i)} dx="12" y={y(rank)+5+offset}>{name.split(" ").at(-1)}</text>}
+              </>;
+            })}
+          </g>
+        ))}
+      </svg>
+      <table aria-label="兩人各期名次">
+        <thead><tr><th scope="col">期別</th>{editions.map(({ date }) => <th scope="col">{date.slice(5).replace(/-0?/, "/")}</th>)}</tr></thead>
+        <tbody>
+          {stars.map(({ side, name, ranks }) => (
+            <tr class={side}>
+              <th scope="row">{name.split(" ").at(-1)}</th>
+              {ranks.map(rank => <td>{rank ?? "未上榜"}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<script>
+  const scroll = document.querySelector(".scroll")!;
+  scroll.scrollLeft = scroll.scrollWidth;
+</script>
+<style>
+  .scroll { overflow-x:auto; padding-bottom:12px; }
+  .plot { --pad:72px; --week:66px; padding-inline:var(--pad); min-width:calc(2 * var(--pad) + var(--weeks) * var(--week)); }
+  svg { display:block; overflow:visible; }
+  text,rect,circle { fill:var(--team,var(--muted)); }
+  text { font:600 1.1rem var(--display); }
+  table { margin-left:calc(-1 * var(--pad)); width:calc(100% + var(--pad)); table-layout:fixed; border-spacing:0; text-align:center; }
+  th,td { padding:4px 0; color:var(--team,var(--muted)); font-variant-numeric:tabular-nums; }
+  th:first-child { position:sticky; left:0; background:var(--panel); width:var(--pad); }
+  @media(max-width:760px) {
+    .plot { --pad:48px; --week:36px; }
+    table { font:600 .86rem var(--display); }
+    thead th { font-size:.78rem; font-weight:600; }
+    text { font-size:.94rem; }
+  }
+</style>

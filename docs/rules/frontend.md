@@ -8,6 +8,7 @@
    - 為什麼：Vite 在 2026-10 到 2026-12 連續公告多個漏洞（例如 GHSA-rq7h-c2jc-7f22、GHSA-vfpm-58rq-9qcg），8.3.2 以下和 8.4.0-beta.1 都受影響，dev server 可能把專案以外的檔案送出去。
    - 由什麼強制：無。Dev 在完成報告附上 `bun audit` 的輸出。
    - `package.json` 的 `overrides` 把 `css-what` 固定在 `^8.1.0`：astro 依賴的 `svgo > css-select` 帶進 7.0.0，有三個 moderate 漏洞（GHSA-4x64-245j-54h4 等，修在 8.1.0）。這是跨大版本的 override，svgo 和 css-select 是照 7 寫的；等上游 svgo 升級到不再依賴 css-what 7 後移除，移除後要再跑 `bun audit` 和 `bun run build`。
+   - 同一份 `overrides` 把 `domutils` 固定在 `^4.1.2`。Astro 透過 `svgo > css-select` 帶入的 3.2.2 有兩個 high、四個 moderate 漏洞（包含 GHSA-42h4-gpjh-8xhf 和 GHSA-67qx-9g9r-35qr）。這是跨大版本的覆寫。等上游支援已修補的版本後移除，再跑 `bun audit`、`bun run typecheck`、`bun test` 和 `bun run build`，逐檔比對前後的 `dist/`。
    - `typescript` 固定在 6：`astro check`（`bun run typecheck`）還不支援 TypeScript 7。等 Astro 支援後再升。
 
 2. **頁面上的數字只能來自數據檔，不能寫死在頁面或元件裡。數據檔要帶更新日期和來源。**
@@ -22,8 +23,9 @@
    - 為什麼：有人回報畫面有問題時，要知道是哪一版。
    - 由什麼強制：無。
 
-5. **數據只用 `bun run update` 更新，不手動改數據檔。更新指令每次執行每個網址只抓一次、請求之間至少隔 4 秒；抓取或解析失敗時不寫入任何數據檔。**
+5. **賽季與逐場數據用 `bun run update`，MVP 榜用 `bun run update:mvp`，不手動改數據檔。更新指令每次執行每個網址只抓一次、請求之間至少隔 4 秒；抓取或解析失敗時不寫入任何數據檔。**
    - 原因：Basketball Reference 的使用條款不歡迎自動抓取，量要壓到最低。逐場紀錄有上千個數字，寫進一半的資料比留著舊資料更糟。
+   - MVP 榜只抓彙整頁和未收錄期別。每期須有連續的第 1 到 15 名。上週名次與上一期實際排名不符時，單筆印出警告，兩筆以上視為解析失敗。畫面只用實際排名算變化。
    - 失敗時最多再試一次，還是失敗就停下來，不要換別的抓法。
 
 ## 建議

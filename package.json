@@ -1,10 +1,11 @@
 {
   "name": "flagg-vs-tatum",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "update": "bun scripts/update.ts",
+    "update:mvp": "bun scripts/updateMvp.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -22,6 +23,7 @@
     "typescript": "^6"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }

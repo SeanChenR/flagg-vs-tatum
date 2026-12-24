@@ -1,0 +1,105 @@
+/* 舞台只調整 MVP 頁的色票與內容，頁首與頁尾沿用儀表板。 */
+:root {
+  --bg:#f6f2ea; --panel:#fffcf5; --text:#182235; --muted:#525b6b; --gold:#805408;
+  --line:#dfd5bf; --glow:#e8b44b2b;
+}
+:root[data-theme=dark] {
+  --bg:#090d17; --panel:#111827; --text:#faf7ef; --muted:#b8c2d3; --gold:#ffd781;
+  --line:#384050; --glow:#e8b44b18;
+}
+.views a[aria-current] { border-color:var(--gold); }
+.stage {
+  text-align:center; border:1px solid var(--line); outline:1px solid var(--line); outline-offset:-7px;
+  border-radius:18px; overflow:hidden; padding:28px 0 20px;
+  background:radial-gradient(ellipse at 50% 55%,var(--glow),transparent 48%),var(--panel);
+}
+.stage h2 { letter-spacing:.12em; font-size:1rem; }
+.stage h2 span {
+  font:800 clamp(2rem,4.5vw,3.8rem)/1 var(--display); letter-spacing:.05em; color:var(--gold);
+  display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:8px;
+}
+.stage h2 span::before,.stage h2 span::after {
+  content:""; width:13%; border-block:1px solid var(--gold); height:4px; opacity:.65;
+}
+.duo { position:relative; display:grid; grid-template-columns:1fr 1fr; }
+.trophy { width:12%; position:absolute; top:12%; left:44%; color:var(--gold); z-index:1; }
+.duo article {
+  display:grid; grid-template-columns:38% 62%; grid-template-areas:"rank photo" "name name" "rec rec";
+  padding-right:8%; position:relative;
+  background:radial-gradient(ellipse 39% 48% at var(--spot,60%) 50%,color-mix(in srgb,var(--team) 21%,transparent),transparent);
+}
+.duo .right {
+  grid-template-columns:62% 38%; grid-template-areas:"photo rank" "name name" "rec rec";
+  padding:0 0 0 8%; --spot:40%;
+}
+.duo article::before {
+  content:""; position:absolute; inset:0; clip-path:polygon(24% 0,38% 0,96% 85%,40% 85%);
+  background:linear-gradient(to bottom,transparent,var(--glow) 42%,transparent 85%);
+}
+.duo .right::before { transform:scaleX(-1); }
+.duo img { grid-area:photo; width:112%; justify-self:center; height:auto; position:relative; }
+.duo h3 {
+  grid-area:name; font:800 clamp(1.8rem,3vw,2.7rem)/1.2 var(--display);
+  margin:0; padding:10px 0 6px; border-top:3px solid var(--team);
+}
+.place {
+  grid-area:rank; align-self:center; position:relative; font-size:1.4rem; font-weight:700;
+}
+.place strong { display:block; color:var(--team); font:800 clamp(4rem,9vw,7.75rem)/1 var(--display); }
+.place strong span { font-size:.3em; margin-right:-.4em; }
+.place small { position:absolute; bottom:100%; left:0; width:100%; color:var(--gold); font-size:.9rem; }
+.duo p { grid-area:rec; display:flex; justify-content:center; gap:24px; color:var(--muted); }
+.duo b { color:var(--text); }
+.credit { margin:22px 15px 0; font-size:.9rem; color:var(--muted); }
+.credit a { margin-left:10px; color:var(--gold); white-space:nowrap; }
+#ladder { width:min(100%,960px); margin:auto; }
+#ladder h2 { text-align:center; margin:16px 0 20px; }
+@media(max-width:760px) {
+  .stage { padding-top:18px; }
+  .stage h2 span { gap:7px; }
+  .stage h2 span::before,.stage h2 span::after { width:6%; }
+  .trophy { width:12%; left:44%; top:4%; }
+  .duo { margin-top:10px; }
+  .duo article,.duo .right {
+    grid-template-columns:100%; grid-template-areas:"photo" "name" "rank" "rec"; padding:0;
+  }
+  .duo img { width:100%; max-width:280px; }
+  .duo h3 { font-size:1.45rem; }
+  .place { font-size:1.05rem; padding-top:20px; min-height:110px; }
+  .place small { top:0; bottom:auto; font-size:.8rem; }
+  .place strong { font-size:4rem; }
+  .duo p { display:grid; gap:1px; font-size:.88rem; margin-top:8px; }
+  .credit { font-size:.8rem; margin-top:16px; }
+  .credit a { display:block; margin:4px 0 0; }
+}
+
+#ladder ol { margin:0; padding:0; }
+#ladder li {
+  display:grid; grid-template-columns:9% 44% 1fr 6rem; align-items:center;
+  background:var(--panel); overflow-wrap:anywhere;
+  min-height:64px; padding:10px 24px 10px 0; border-bottom:1px solid var(--line);
+}
+#ladder strong {
+  color:var(--muted); font:600 1.4rem var(--display); text-align:center;
+}
+#ladder b { display:flex; align-items:center; gap:8px; font:600 1.3rem/1.2 var(--display); }
+#ladder .team-name { color:var(--muted); }
+#ladder .change { text-align:right; }
+#ladder .steady .change { color:var(--muted); font-weight:500; }
+#ladder li:is(.left,.right) {
+  background:linear-gradient(var(--team),var(--team)) left / 4px 100% no-repeat,
+    color-mix(in srgb,var(--team) 9%,var(--panel));
+}
+#ladder li:is(.left,.right) b { color:var(--team); font-weight:800; }
+#ladder img {
+  border-radius:50%; object-fit:cover; background:color-mix(in srgb,var(--team) 18%,var(--panel));
+}
+@media(max-width:760px) {
+  #ladder li {
+    grid-template-columns:10% 39% 1fr 3.9rem; padding-right:6px; column-gap:4px;
+  }
+  #ladder strong { font-size:1.1rem; }
+  #ladder b { font-size:1.05rem; gap:4px; }
+  #ladder img { width:25px; height:25px; }
+  #ladder .change,#ladder .team-name { font-size:.83rem; }
+}
