@@ -6,6 +6,8 @@ export type RankChange =
   | { kind: "same" | "new" | "first" };
 
 export function rankChange(entry: Ranking, previous: Edition | undefined): RankChange {
+  const last = previous?.rankings.find(row => row.name === entry.name);
+  if (last && last.rank > entry.rank) return { kind: "up", places: last.rank - entry.rank };
   throw new Error("not implemented");
 }
 
