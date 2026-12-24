@@ -37,3 +37,16 @@ test("少一名時拒絕整期", () => {
 test("名次重複時拒絕整期", () => {
   expect(() => parseMvpArticle(article.replace("14. Player", "13. Player"))).toThrow();
 });
+
+test("彙整頁只收本季例行賽，跨年排序且同一期只抓一次", () => {
+  const html = `<a href="/news/kia-mvp-ladder-jan-8-2027">Jan</a>
+    <a href="https://www.nba.com/news/kia-mvp-ladder-nov-6-2026">Nov</a>
+    <a href="/news/kia-mvp-ladder-nov-6-2026">Nov</a>
+    <a href="/news/kia-mvp-ladder-nov-7-2025">Past</a>
+    <a href="/news/kia-mvp-ladder-preseason-watchlist">Watchlist</a>
+    <a href="/news/finals-mvp-ladder-jun-5-2027">Finals</a>`;
+  expect(parseMvpIndex(html, "2026-27")).toEqual([
+    { date: "2026-11-06", url: "https://www.nba.com/news/kia-mvp-ladder-nov-6-2026" },
+    { date: "2027-01-08", url: "https://www.nba.com/news/kia-mvp-ladder-jan-8-2027" },
+  ]);
+});
