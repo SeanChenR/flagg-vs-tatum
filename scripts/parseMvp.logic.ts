@@ -34,9 +34,9 @@ export function parseMvpArticle(text: string): { rankings: Ranking[]; lastWeek: 
   return { rankings, lastWeek };
 }
 
-export function verifyLastWeek(lastWeek: LastWeek, previous: Ranking[]): void {
+export function verifyLastWeek(lastWeek: LastWeek, previous: Ranking[]): string | undefined {
   for (const [name, rank] of lastWeek) {
     const actual = previous.find(row => row.name === name)?.rank ?? null;
-    if (actual !== rank) throw new Error(`${name}: Last week ${rank}, expected ${actual}`);
+    if (actual !== rank) return `${name}: Last week ${rank ?? "Not ranked"}, actual ${actual ?? "Not ranked"}`;
   }
 }
