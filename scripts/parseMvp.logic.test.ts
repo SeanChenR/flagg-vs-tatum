@@ -58,3 +58,8 @@ test("核對上週名次，Not ranked 也必須符合上期榜單", () => {
   expect(verifyLastWeek(lastWeek, [...prior, { ...rankings[1], rank: 11 }]))
     .toBe("Nikola Jokić: Last week Not ranked, actual 11");
 });
+
+test("同一期兩筆不一致時報錯", () => {
+  const { rankings, lastWeek } = parseMvpArticle(article);
+  expect(() => verifyLastWeek(lastWeek, rankings)).toThrow("Nikola Jokić");
+});
