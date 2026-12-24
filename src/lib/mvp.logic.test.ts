@@ -24,3 +24,10 @@ test("前一期榜上無名時為新上榜", () => {
 test("首期沒有比較基準", () => {
   expect(rankChange(player, undefined)).toEqual({ kind: "first" });
 });
+
+test("走勢保留未上榜的期別，摘要只計上榜的期別", () => {
+  const ranks = rankHistory([prior, { ...prior, rankings: [] }, { ...prior, rankings: [player] }], player.name);
+  expect(ranks).toEqual([6, null, 4]);
+  expect(rankSummary(ranks)).toEqual({ best: 4, appearances: 2 });
+  expect(rankSummary([null])).toEqual({ best: null, appearances: 0 });
+});

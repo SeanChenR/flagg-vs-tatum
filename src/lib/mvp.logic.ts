@@ -15,9 +15,10 @@ export function rankChange(entry: Ranking, previous: Edition | undefined): RankC
 }
 
 export function rankHistory(editions: Edition[], name: string): (number | null)[] {
-  throw new Error("not implemented");
+  return editions.map(issue => issue.rankings.find(row => row.name === name)?.rank ?? null);
 }
 
 export function rankSummary(ranks: (number | null)[]): { best: number | null; appearances: number } {
-  throw new Error("not implemented");
+  const listed = ranks.filter(rank => rank !== null);
+  return { best: listed.length ? Math.min(...listed) : null, appearances: listed.length };
 }
