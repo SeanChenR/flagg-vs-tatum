@@ -20,3 +20,7 @@ test("連兩期同名次為持平", () => {
 test("前一期榜上無名時為新上榜", () => {
   expect(rankChange({ ...player, name: "Cooper Flagg" }, prior)).toEqual({ kind: "new" });
 });
+
+test("首期沒有比較基準", () => {
+  expect(rankChange(player, undefined)).toEqual({ kind: "first" });
+});
