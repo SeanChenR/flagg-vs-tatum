@@ -21,9 +21,7 @@ async function fetchHtml(url: string): Promise<string> {
     headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36" },
   });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const html = await response.text();
-  if (Bun.env.MVP_EVIDENCE) await Bun.write(`.scratch/evidence/${url.split("/").at(-1)}.html`, html);
-  return html;
+  return response.text();
 }
 
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
