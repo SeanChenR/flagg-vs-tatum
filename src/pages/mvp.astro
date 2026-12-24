@@ -77,13 +77,21 @@ const stars = (["left", "right"] as const).map(side => {
       <section id="ladder">
         <h2>本週榜單 <em>{latest.date}</em></h2>
         <ol>
-          {latest.rankings.map(entry => (
-            <li class={stars.find(star => star.name === entry.name)?.side} style={`--step:${entry.rank - 1}`}>
-              <strong>{entry.rank}</strong>
-              <div><b>{entry.name}</b><span>{entry.team}</span></div>
-              <Change change={rankChange(entry, previous)} />
-            </li>
-          ))}
+          {latest.rankings.map(entry => {
+            const star = stars.find(player => player.name === entry.name);
+            const change = rankChange(entry, previous);
+            return (
+              <li class:list={[star?.side, { steady: change.kind === "same" }]}>
+                <strong>{entry.rank}</strong>
+                <b>
+                  {entry.name}
+                  {star && <img src={star.photoUrl} width="32" height="32" alt="" />}
+                </b>
+                <span class="team-name">{entry.team}</span>
+                <Change change={change} />
+              </li>
+            );
+          })}
         </ol>
       </section>
     </main>
