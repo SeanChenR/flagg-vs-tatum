@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "update": "bun scripts/update.ts",
+    "update:mvp": "bun scripts/updateMvp.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
