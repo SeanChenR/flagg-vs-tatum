@@ -31,7 +31,7 @@ test("補齊期別後只抓彙整頁，不更新檔案", async () => {
 for (const [reason, response] of [
   ["連線失敗", null],
   ["名次不足", "<p>1. Player, Team</p>"],
-  ["上期不符", article + "<p>Last week: 1</p>"],
+  ["上期兩筆不符", article.replace("1. Player 0, Team</strong>", "1. Player 0, Team</strong></p><p>Last week: 5") + "<p>Last week: 1</p>"],
 ] as const) {
   test(`第二期${reason}時整批不寫檔`, async () => {
     let written = false;
@@ -46,3 +46,13 @@ for (const [reason, response] of [
     expect(current.editions).toHaveLength(0);
   });
 }
+
+test("單筆不符印出期別、姓名、兩個名次並繼續寫入", async () => {
+  const messages: string[] = [];
+  const writes: MvpFile[] = [];
+  const fetchHtml = async (url: string) => url === current.source.url ? index : article + "<p>Last week: 1</p>";
+  await updateMvp(current, "2026-11-14", fetchHtml, async data => { writes.push(data); },
+    (message: string) => messages.push(message));
+  expect(messages).toEqual(["2026-11-13 Player 14: Last week 1, actual 15"]);
+  expect(writes).toHaveLength(1);
+});
