@@ -9,6 +9,7 @@ export function rankChange(entry: Ranking, previous: Edition | undefined): RankC
   const last = previous?.rankings.find(row => row.name === entry.name);
   if (last && last.rank > entry.rank) return { kind: "up", places: last.rank - entry.rank };
   if (last && last.rank < entry.rank) return { kind: "down", places: entry.rank - last.rank };
+  if (last) return { kind: "same" };
   throw new Error("not implemented");
 }
 
