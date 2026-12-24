@@ -12,3 +12,7 @@ test("上升兩名", () => {
 test("下滑三名", () => {
   expect(rankChange({ ...player, rank: 9 }, prior)).toEqual({ kind: "down", places: 3 });
 });
+
+test("連兩期同名次為持平", () => {
+  expect(rankChange({ ...player, rank: 6 }, prior)).toEqual({ kind: "same" });
+});
