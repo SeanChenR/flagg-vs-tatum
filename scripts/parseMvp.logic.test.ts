@@ -29,3 +29,7 @@ test("解析前十名與末五名並保留姓名原文", () => {
   expect(lastWeek.get("Luka Dončić")).toBe(2);
   expect(lastWeek.get("Nikola Jokić")).toBeNull();
 });
+
+test("少一名時拒絕整期", () => {
+  expect(() => parseMvpArticle(article.replace("7. A Seven, Team D", ""))).toThrow();
+});
