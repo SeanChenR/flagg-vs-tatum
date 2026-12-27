@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -211,14 +211,6 @@
         }
       },
       {
-        "date": "2026-11-04",
-        "opponent": "MIL",
-        "away": false,
-        "teamScore": 109,
-        "opponentScore": 102,
-        "stats": null
-      },
-      {
         "date": "2026-11-06",
         "opponent": "CHO",
         "away": true,
@@ -420,14 +412,6 @@
           ],
           "plusMinus": -9
         }
-      },
-      {
-        "date": "2026-11-21",
-        "opponent": "SAC",
-        "away": true,
-        "teamScore": 96,
-        "opponentScore": 97,
-        "stats": null
       },
       {
         "date": "2026-11-22",
@@ -691,14 +675,6 @@
         }
       },
       {
-        "date": "2026-12-14",
-        "opponent": "WAS",
-        "away": false,
-        "teamScore": 134,
-        "opponentScore": 103,
-        "stats": null
-      },
-      {
         "date": "2026-12-16",
         "opponent": "WAS",
         "away": false,
@@ -902,14 +878,6 @@
           ],
           "plusMinus": 34
         }
-      },
-      {
-        "date": "2026-10-24",
-        "opponent": "SAS",
-        "away": false,
-        "teamScore": 106,
-        "opponentScore": 122,
-        "stats": null
       },
       {
         "date": "2026-10-26",
@@ -1663,6 +1631,35 @@
             23
           ],
           "plusMinus": 12
+        }
+      },
+      {
+        "date": "2026-12-26",
+        "opponent": "PHO",
+        "away": false,
+        "teamScore": 117,
+        "opponentScore": 109,
+        "stats": {
+          "mp": "40:07",
+          "pts": 41,
+          "trb": 7,
+          "ast": 15,
+          "stl": 1,
+          "blk": 1,
+          "tov": 6,
+          "fg": [
+            13,
+            23
+          ],
+          "three": [
+            0,
+            4
+          ],
+          "ft": [
+            15,
+            16
+          ],
+          "plusMinus": 8
         }
       }
     ]
