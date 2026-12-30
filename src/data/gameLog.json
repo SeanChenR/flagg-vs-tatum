@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -1721,6 +1721,35 @@
             16
           ],
           "plusMinus": 8
+        }
+      },
+      {
+        "date": "2026-12-29",
+        "opponent": "MIA",
+        "away": false,
+        "teamScore": 115,
+        "opponentScore": 99,
+        "stats": {
+          "mp": "37:00",
+          "pts": 39,
+          "trb": 11,
+          "ast": 10,
+          "stl": 3,
+          "blk": 3,
+          "tov": 0,
+          "fg": [
+            13,
+            29
+          ],
+          "three": [
+            5,
+            8
+          ],
+          "ft": [
+            8,
+            8
+          ],
+          "plusMinus": 24
         }
       }
     ]
