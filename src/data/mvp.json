@@ -653,7 +653,88 @@
           "team": "Phoenix Suns"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-jan-1-2027",
+      "rankings": [
+        {
+          "rank": 1,
+          "name": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "rank": 2,
+          "name": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 3,
+          "name": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "rank": 4,
+          "name": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "rank": 5,
+          "name": "Giannis Antetokounmpo",
+          "team": "Miami Heat"
+        },
+        {
+          "rank": 6,
+          "name": "Alperen Sengun",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 7,
+          "name": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "rank": 8,
+          "name": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 9,
+          "name": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "rank": 10,
+          "name": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "rank": 11,
+          "name": "Austin Reaves",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "rank": 12,
+          "name": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "rank": 13,
+          "name": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "rank": 14,
+          "name": "Kevin Durant",
+          "team": "Houston Rockets"
+        },
+        {
+          "rank": 15,
+          "name": "Bam Adebayo",
+          "team": "Miami Heat"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-26"
+  "updatedAt": "2027-01-02"
 }
