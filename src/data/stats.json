@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "source": {
     "name": "Basketball Reference",
     "url": "https://www.basketball-reference.com/"
@@ -30,7 +30,7 @@
         "usgPct": 33.5,
         "astPct": 33.6,
         "trbPct": 10.8,
-        "ws": 4.3,
+        "ws": 4.2,
         "ws48": 0.194,
         "obpm": 5.7,
         "dbpm": 1.2,
@@ -57,7 +57,7 @@
         "threePct": 0.316,
         "ftPct": 0.881,
         "efgPct": 0.534,
-        "per": 28,
+        "per": 27.9,
         "tsPct": 0.615,
         "usgPct": 31.6,
         "astPct": 38.8,
@@ -67,7 +67,7 @@
         "obpm": 7,
         "dbpm": 2.3,
         "bpm": 9.3,
-        "vorp": 3
+        "vorp": 3.1
       }
     }
   }
